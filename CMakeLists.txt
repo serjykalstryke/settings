@@ -39,7 +39,6 @@ add_library(settings-ui OBJECT
     src/widgets/colors.cpp
     src/widgets/emptylistoverlay.cpp
     src/widgets/formdialog.cpp
-    src/widgets/imageselectionitem.cpp
     src/widgets/listrow.cpp
     src/widgets/metrics.cpp
     src/widgets/picture.cpp

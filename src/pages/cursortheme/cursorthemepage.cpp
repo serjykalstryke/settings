@@ -13,7 +13,7 @@
 #include "ui/cell_layout.h"
 #include "ui/slider.h"
 #include "widgets/card.h"
-#include "widgets/imageselectionitem.h"
+#include "ui/image_selector.h"
 #include "widgets/metrics.h"
 #include "widgets/sections.h"
 #include "widgets/sliderrow.h"
@@ -56,7 +56,7 @@ public:
         TileGrid* grid = card->addChild<TileGrid>(SizeF{104 + metrics::tileSpacing, 104}, metrics::m);
         grid->setVisible(!m_themes.themes.empty());
         for (const CursorTheme& theme : m_themes.themes) {
-            auto* item = grid->addChild<ImageSelectionItem>(std::make_unique<CursorPreview>(theme.preview()),
+            auto* item = grid->addChild<nord::ui::ImageSelector>(std::make_unique<CursorPreview>(theme.preview()),
                                                             theme.name, SizeF{104, 64}, 0);
             const std::string id = theme.id;
             item->onClicked = [this, id] {
@@ -107,7 +107,7 @@ private:
     Appearance m_appearance;
     nord::base::Subscription m_subscription;
     CursorTheme::List m_themes;
-    std::vector<ImageSelectionItem*> m_items;
+    std::vector<nord::ui::ImageSelector*> m_items;
     RowSlider* m_slider;
     Label* m_size;
 };

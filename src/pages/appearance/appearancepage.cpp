@@ -11,8 +11,10 @@
 #include "ui/cell_layout.h"
 #include "ui/painter.h"
 #include "ui/theme.h"
+#include "ui/label.h"
+#include "ui/nord_appearance.h"
 #include "widgets/card.h"
-#include "widgets/imageselectionitem.h"
+#include "ui/image_selector.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
@@ -112,6 +114,79 @@ private:
     bool m_pressed = false;
 };
 
+class ThemePreview : public View
+{
+public:
+    explicit ThemePreview(BuiltinThemeId id)
+        : m_id(id)
+    {
+    }
+
+    SizeF sizeHint() const override
+    {
+        return {100, 68};
+    }
+
+protected:
+    void paint(Painter& painter) override
+    {
+        const auto theme = makeBuiltinTheme(
+            m_id, Theme::current().darkMode);
+
+        const auto rect = localRect();
+
+        if (rect.width < 20 || rect.height < 20)
+            return;
+
+        painter.fillRoundedRect(
+            rect, 5, theme.background);
+
+        // Navigation area.
+        painter.fillRoundedRect(
+            {4, 4, 22, rect.height - 8},
+            3, theme.secondBackground);
+
+        // Selected navigation item.
+        painter.fillRoundedRect(
+            {7, 15, 16, 8},
+            3, theme.highlight);
+
+        // Content area.
+        painter.fillRoundedRect(
+            {30, 4, rect.width - 34, rect.height - 8},
+            4, theme.alternateBackground);
+
+        painter.fillRoundedRect(
+            {36, 11, rect.width - 49, 5},
+            2, theme.text);
+
+        // Palette samples.
+        const double width = (rect.width - 44) / 3;
+
+        const Color samples[] = {
+            theme.background,
+            theme.secondBackground,
+            theme.highlight
+        };
+
+        for (int i = 0; i < 3; ++i) {
+            painter.drawRoundedRect(
+                {35 + i * width, 25, width - 3, 19},
+                {3},
+                samples[i],
+                1,
+                theme.disabledText.withAlpha(.35));
+        }
+
+        painter.fillRoundedRect(
+            {36, 51, rect.width - 54, 5},
+            2, theme.disabledText);
+    }
+
+private:
+    BuiltinThemeId m_id;
+};
+
 class AppearancePage : public Page
 {
 public:
@@ -124,12 +199,62 @@ public:
         tiles->setSpacing(metrics::tileSpacing);
         // The 100x68 artwork at its own size inside the 4px inset.
         const SizeF preview{108, 76};
-        m_light = tiles->addChild<ImageSelectionItem>(dataPath("images/light_mode.svg"), tr("Light"), preview);
+        m_light = tiles->addChild<nord::ui::ImageSelector>(dataPath("images/light_mode.svg"), tr("Light"), preview);
         m_light->onClicked = [this] { chooseDarkMode(false); };
-        m_dark = tiles->addChild<ImageSelectionItem>(dataPath("images/dark_mode.svg"), tr("Dark"), preview);
+        m_dark = tiles->addChild<nord::ui::ImageSelector>(dataPath("images/dark_mode.svg"), tr("Dark"), preview);
         m_dark->onClicked = [this] { chooseDarkMode(true); };
-        m_auto = tiles->addChild<ImageSelectionItem>(dataPath("images/auto_mode.svg"), tr("Auto"), preview);
-        m_auto->onClicked = [this] { m_appearance.setDarkModeSchedule(Appearance::SunsetToSunrise); };
+        m_auto = tiles->addChild<nord::ui::ImageSelector>(dataPath("images/auto_mode.svg"), tr("Auto"), preview);
+        // Automatic scheduling is not implemented in the
+        // native appearance configuration yet.
+        m_auto->setEnabled(false);
+        m_auto->setToolTip(
+            tr("Automatic appearance is not yet available"));
+
+        Section* themes =
+            content()->addChild<Section>(tr("System theme"));
+
+        Card* themeCard = themes->addChild<Card>();
+
+        const BuiltinThemeId themeIds[] = {
+            BuiltinThemeId::Boreal,
+            BuiltinThemeId::Arctic,
+            BuiltinThemeId::Tundra,
+            BuiltinThemeId::Cutefish
+        };
+
+        RowLayout* themeRow = nullptr;
+
+        for (int i = 0; i < 4; ++i) {
+            if (i % 2 == 0) {
+                themeRow = themeCard->addChild<RowLayout>();
+                themeRow->setSpacing(metrics::tileSpacing);
+            }
+
+            const auto id = themeIds[i];
+
+            for (const auto& definition : builtinThemes()) {
+                if (definition.id != id)
+                    continue;
+
+                auto* selector =
+                    themeRow->addChild<ImageSelector>(
+                        std::make_unique<ThemePreview>(id),
+                        std::string(definition.name),
+                        SizeF{108, 76},
+                        3);
+
+                selector->onClicked = [this, id] {
+                    applyAppearanceChange(
+                        saveNordAppearanceTheme(id));
+                };
+
+                m_themes.emplace_back(id, selector);
+                break;
+            }
+        }
+
+        m_error = content()->addChild<Label>();
+        m_error->setVisible(false);
 
         Section* accents = content()->addChild<Section>(tr("Accent color"));
         Card* accentCard = accents->addChild<Card>();
@@ -170,31 +295,52 @@ protected:
     }
 
 private:
-    bool autoDarkMode() const { return m_appearance.darkModeSchedule() == Appearance::SunsetToSunrise; }
-
     void chooseDarkMode(bool dark)
     {
-        m_appearance.setDarkModeSchedule(Appearance::Never);
-        m_appearance.setDarkMode(dark);
+        applyAppearanceChange(
+            saveNordAppearanceMode(dark));
+    }
+
+    void applyAppearanceChange(bool saved)
+    {
+        if (saved) {
+            m_error->setVisible(false);
+            Theme::setCurrent(loadNordAppearance());
+        } else {
+            m_error->setText(
+                tr("Unable to save appearance preferences."));
+            m_error->setVisible(true);
+        }
+
+        update();
     }
 
     void update()
     {
-        const Theme& theme = Theme::current();
-        const bool automatic = autoDarkMode();
-        m_light->setChecked(!automatic && !theme.darkMode);
-        m_dark->setChecked(!automatic && theme.darkMode);
-        m_auto->setChecked(automatic);
+        const Theme& theme = Theme::baseTheme();
+
+        m_light->setChecked(!theme.darkMode);
+        m_dark->setChecked(theme.darkMode);
+        m_auto->setChecked(false);
+
+        const auto selected = builtinThemeId(theme);
+
+        for (const auto& [id, selector] : m_themes)
+            selector->setChecked(id == selected);
+
         for (size_t i = 0; i < m_swatches.size(); ++i)
-            m_swatches[i]->setChecked(theme.highlight == kAccentColors[i]);
+            m_swatches[i]->setChecked(
+                theme.highlight == kAccentColors[i]);
     }
 
     Appearance m_appearance;
     nord::base::Subscription m_subscription;
-    ImageSelectionItem* m_light;
-    ImageSelectionItem* m_dark;
-    ImageSelectionItem* m_auto;
+    nord::ui::ImageSelector* m_light;
+    nord::ui::ImageSelector* m_dark;
+    nord::ui::ImageSelector* m_auto;
     std::vector<AccentSwatch*> m_swatches;
+    std::vector<std::pair<BuiltinThemeId, ImageSelector*>> m_themes;
+    Label* m_error = nullptr;
 };
 
 } // namespace

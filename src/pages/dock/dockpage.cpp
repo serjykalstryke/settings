@@ -10,7 +10,7 @@
 #include "ui/cell_layout.h"
 #include "ui/segmented_control.h"
 #include "widgets/card.h"
-#include "widgets/imageselectionitem.h"
+#include "ui/image_selector.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
@@ -40,7 +40,7 @@ public:
         const char* const names[] = {tr("Left"), tr("Bottom"), tr("Right")};
         const char* const pictures[] = {"images/dock_left.svg", "images/dock_bottom.svg", "images/dock_right.svg"};
         for (int i = 0; i < 3; ++i) {
-            ImageSelectionItem* tile = tiles->addChild<ImageSelectionItem>(dataPath(pictures[i]), names[i],
+            nord::ui::ImageSelector* tile = tiles->addChild<nord::ui::ImageSelector>(dataPath(pictures[i]), names[i],
                                                                            SizeF{80, 80});
             tile->onClicked = [this, i] {
                 m_settings.setDirection(i);
@@ -100,7 +100,7 @@ private:
     }
 
     DockSettings m_settings;
-    std::vector<ImageSelectionItem*> m_directions;
+    std::vector<nord::ui::ImageSelector*> m_directions;
 };
 
 } // namespace

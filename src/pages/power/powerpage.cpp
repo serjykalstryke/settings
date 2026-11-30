@@ -14,7 +14,7 @@
 #include "ui/cell_layout.h"
 #include "cutefish/upower/battery_status.h"
 #include "widgets/card.h"
-#include "widgets/imageselectionitem.h"
+#include "ui/image_selector.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
@@ -79,7 +79,7 @@ public:
         RowLayout* tiles = modes->addChild<RowLayout>();
         tiles->setSpacing(metrics::tileSpacing);
         for (const ProfileTile& tile : kProfileTiles) {
-            ImageSelectionItem* item = tiles->addChild<ImageSelectionItem>(dataPath(tile.picture), tr(tile.name),
+            nord::ui::ImageSelector* item = tiles->addChild<nord::ui::ImageSelector>(dataPath(tile.picture), tr(tile.name),
                                                                            SizeF{80, 80});
             const std::string profile = tile.profile;
             item->onClicked = [this, profile] { m_profiles.setActiveProfile(profile); };
@@ -173,7 +173,7 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 
     Section* m_mode;
-    std::vector<ImageSelectionItem*> m_tiles;
+    std::vector<nord::ui::ImageSelector*> m_tiles;
     Footnote* m_description;
     Footnote* m_degraded;
     ListRow* m_batteryRow;

@@ -14,5 +14,5 @@ TEST(IconThemePage, ListsTheInstalledThemes)
     // hicolor is a fallback, not a theme to choose.
     EXPECT_TRUE(std::none_of(themes.begin(), themes.end(), [](const auto& theme) { return theme.id == "hicolor"; }));
     PageFixture page("appearance", "icontheme");
-    EXPECT_EQ(page.count("settings::ImageSelectionItem"), int(themes.size()));
+    EXPECT_EQ(page.count("ImageSelector"), int(themes.size()));
 }

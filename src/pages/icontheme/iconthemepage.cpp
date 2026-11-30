@@ -6,7 +6,7 @@
 #include "pages/icontheme/iconthemes.h"
 #include "ui/image_view.h"
 #include "widgets/card.h"
-#include "widgets/imageselectionitem.h"
+#include "ui/image_selector.h"
 #include "widgets/metrics.h"
 #include "widgets/sections.h"
 #include "widgets/tilegrid.h"
@@ -62,7 +62,7 @@ public:
         TileGrid* grid = card->addChild<TileGrid>(SizeF{104 + metrics::tileSpacing, 104}, metrics::m);
         grid->setVisible(!m_themes.empty());
         for (const IconTheme& theme : m_themes) {
-            auto* item = grid->addChild<ImageSelectionItem>(std::make_unique<IconThemePreview>(theme.previewFiles),
+            auto* item = grid->addChild<nord::ui::ImageSelector>(std::make_unique<IconThemePreview>(theme.previewFiles),
                                                             theme.name, SizeF{104, 64}, 0);
             const std::string id = theme.id;
             // The choice shows at once and the service catches up, as the Qt
@@ -103,7 +103,7 @@ private:
     Appearance m_appearance;
     nord::base::Subscription m_subscription;
     std::vector<IconTheme> m_themes;
-    std::vector<ImageSelectionItem*> m_items;
+    std::vector<nord::ui::ImageSelector*> m_items;
     // Picked here and not yet reported back by the service.
     std::string m_chosen;
 };

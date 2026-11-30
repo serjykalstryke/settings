@@ -51,7 +51,7 @@ void expectDragHolds(PageFixture& page, const std::string& name, double fraction
 TEST(DockPage, HasEveryControl)
 {
     PageFixture page("dock");
-    EXPECT_EQ(page.count("settings::ImageSelectionItem"), 3);
+    EXPECT_EQ(page.count("ImageSelector"), 3);
     EXPECT_EQ(page.count("settings::SliderRow"), 2);
     EXPECT_EQ(page.count("SegmentedControl"), 1);
     EXPECT_EQ(page.count("settings::NavigationItem"), 1);
