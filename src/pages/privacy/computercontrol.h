@@ -30,16 +30,16 @@ public:
     const std::vector<App>& allowedApps() const { return m_apps; }
     void forget(const std::string& path);
 
-    cutefish::base::Signal<> changed;
+    nord::base::Signal<> changed;
 
 private:
     void reload();
 
-    cutefish::base::dbus::Proxy m_control;
-    cutefish::base::dbus::NameWatch m_watch;
-    cutefish::base::dbus::Match m_changedMatch;
-    cutefish::base::dbus::PendingCall m_reload;
-    cutefish::base::dbus::PendingCall m_forget;
+    nord::base::dbus::Proxy m_control;
+    nord::base::dbus::NameWatch m_watch;
+    nord::base::dbus::Match m_changedMatch;
+    nord::base::dbus::PendingCall m_reload;
+    nord::base::dbus::PendingCall m_forget;
     std::vector<App> m_apps;
     bool m_available = false;
 };

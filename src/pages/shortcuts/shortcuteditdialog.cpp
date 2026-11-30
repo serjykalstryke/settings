@@ -20,8 +20,8 @@
 #include "ui/theme.h"
 #include "widgets/metrics.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
+using namespace nord::ui;
+using nord::i18n::tr;
 
 namespace settings {
 
@@ -84,7 +84,7 @@ protected:
         if (!localRect().contains(event.position) || !onClicked)
             return;
         // After the event: the click rebuilds the rows this label is in.
-        cutefish::base::EventLoop::current()->post(
+        nord::base::EventLoop::current()->post(
                 [callback = onClicked, alive = std::weak_ptr<int>(m_alive)] {
                     if (alive.lock())
                         callback();

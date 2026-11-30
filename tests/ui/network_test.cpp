@@ -10,7 +10,7 @@
 #include "ui/window.h"
 #include "window/options.h"
 
-using namespace cutefish::ui;
+using namespace nord::ui;
 using namespace settings;
 
 namespace {

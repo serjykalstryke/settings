@@ -44,7 +44,7 @@ public:
     void setDefault(Kind kind, int index);
 
     // After the lists or the defaults changed.
-    cutefish::base::Signal<> changed;
+    nord::base::Signal<> changed;
 
 private:
     void load();
@@ -52,9 +52,9 @@ private:
 
     std::vector<Application> m_lists[KindCount];
     int m_defaults[KindCount] = {-1, -1, -1, -1};
-    cutefish::base::Subscription m_registry;
-    std::vector<cutefish::base::FileWatch> m_watches;
-    cutefish::base::Timer m_reload;
+    nord::base::Subscription m_registry;
+    std::vector<nord::base::FileWatch> m_watches;
+    nord::base::Timer m_reload;
 };
 
 } // namespace settings

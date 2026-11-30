@@ -10,7 +10,7 @@
 #include "window/options.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
+using namespace nord;
 
 static constexpr const char* kService = "org.cutefish.SettingsUI";
 static constexpr const char* kPath = "/SettingsUI";

@@ -12,11 +12,11 @@
 #include "base/json.h"
 
 
-using namespace cutefish::base;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trc;
-using cutefish::i18n::trNoop;
+using namespace nord::base;
+using nord::i18n::format;
+using nord::i18n::tr;
+using nord::i18n::trc;
+using nord::i18n::trNoop;
 
 namespace settings {
 

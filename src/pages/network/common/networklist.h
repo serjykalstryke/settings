@@ -21,23 +21,23 @@ public:
     ~NetworkList();
 
     bool isMock() const { return !m_model; }
-    const std::vector<cutefish::networkmanager::NetworkItem>& items() const;
+    const std::vector<nord::networkmanager::NetworkItem>& items() const;
     // One type of row, sorted for a list.
-    std::vector<cutefish::networkmanager::NetworkItem> rows(cutefish::networkmanager::ConnectionType type) const;
+    std::vector<nord::networkmanager::NetworkItem> rows(nord::networkmanager::ConnectionType type) const;
     // The row whose key, connection path or SSID is the value.
-    std::optional<cutefish::networkmanager::NetworkItem> find(const std::string& connectionPath,
+    std::optional<nord::networkmanager::NetworkItem> find(const std::string& connectionPath,
                                                               const std::string& ssid = {}) const;
 
-    cutefish::base::Signal<> changed;
+    nord::base::Signal<> changed;
 
 private:
-    std::unique_ptr<cutefish::networkmanager::NetworkModel> m_model;
-    std::vector<cutefish::networkmanager::NetworkItem> m_mock;
-    cutefish::base::Subscription m_subscription;
+    std::unique_ptr<nord::networkmanager::NetworkModel> m_model;
+    std::vector<nord::networkmanager::NetworkItem> m_mock;
+    nord::base::Subscription m_subscription;
 };
 
 // The sample networks: a connected and a saved Wi-Fi network, two others,
 // and two wired connections.
-std::vector<cutefish::networkmanager::NetworkItem> mockNetworks();
+std::vector<nord::networkmanager::NetworkItem> mockNetworks();
 
 } // namespace settings::network

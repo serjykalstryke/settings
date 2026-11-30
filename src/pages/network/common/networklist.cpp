@@ -7,7 +7,7 @@
 
 #include "window/options.h"
 
-using namespace cutefish::networkmanager;
+using namespace nord::networkmanager;
 
 namespace settings::network {
 

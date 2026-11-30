@@ -14,9 +14,9 @@
 
 #include "base/i18n.h"
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trNoop;
+using nord::i18n::format;
+using nord::i18n::tr;
+using nord::i18n::trNoop;
 
 namespace settings::about {
 

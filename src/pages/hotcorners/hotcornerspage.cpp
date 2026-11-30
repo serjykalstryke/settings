@@ -15,10 +15,10 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trNoop;
+using namespace nord::ui;
+using nord::i18n::format;
+using nord::i18n::tr;
+using nord::i18n::trNoop;
 
 namespace settings {
 
@@ -97,7 +97,7 @@ private:
     }
 
     HotCorners m_corners;
-    cutefish::base::Subscription m_subscription;
+    nord::base::Subscription m_subscription;
     Card* m_unavailable;
     Label* m_unavailableLabel;
     Card* m_list;

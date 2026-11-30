@@ -22,10 +22,10 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-namespace nm = cutefish::networkmanager;
+using namespace nord::ui;
+using nord::i18n::format;
+using nord::i18n::tr;
+namespace nm = nord::networkmanager;
 
 namespace settings::network {
 
@@ -230,7 +230,7 @@ private:
 
     NetworkList m_list;
     nm::Handler m_handler;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::vector<nord::base::Subscription> m_subscriptions;
     AddVpnDialog m_addDialog;
     std::unique_ptr<VpnDetailsDialog> m_details;
     FileChooser m_importChooser;

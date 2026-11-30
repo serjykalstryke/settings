@@ -37,7 +37,7 @@ struct PageInfo
     std::string title;
     // A file under images/sidebar/dark, or a toolkit glyph name.
     std::string icon;
-    cutefish::ui::Color iconColor;
+    nord::ui::Color iconColor;
     // Sidebar pages only.
     std::string category;
     // Comma-separated search terms.

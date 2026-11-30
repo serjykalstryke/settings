@@ -27,9 +27,9 @@ inline bool waitFor(const std::function<bool()>& condition,
 {
     if (condition())
         return true;
-    cutefish::base::EventLoop& loop = cutefish::ui::Application::instance()->loop();
+    nord::base::EventLoop& loop = nord::ui::Application::instance()->loop();
     const auto deadline = std::chrono::steady_clock::now() + timeout;
-    cutefish::base::Timer timer(&loop);
+    nord::base::Timer timer(&loop);
     timer.onTimeout = [&] {
         if (condition() || std::chrono::steady_clock::now() >= deadline)
             loop.quit();
@@ -45,7 +45,7 @@ inline bool waitFor(const std::function<bool()>& condition,
 class ServiceThread
 {
 public:
-    using Setup = std::function<std::shared_ptr<void>(cutefish::base::dbus::Connection& bus)>;
+    using Setup = std::function<std::shared_ptr<void>(nord::base::dbus::Connection& bus)>;
 
     ServiceThread(std::string name, Setup setup)
         : m_name(std::move(name))
@@ -63,9 +63,9 @@ public:
         m_ready = false;
         m_owned = false;
         m_thread = std::thread([this] {
-            cutefish::base::EventLoop loop;
-            std::unique_ptr<cutefish::base::dbus::Connection> bus =
-                    cutefish::base::dbus::Connection::open(cutefish::base::dbus::Connection::Bus::Session, &loop);
+            nord::base::EventLoop loop;
+            std::unique_ptr<nord::base::dbus::Connection> bus =
+                    nord::base::dbus::Connection::open(nord::base::dbus::Connection::Bus::Session, &loop);
             std::shared_ptr<void> objects = m_setup(*bus);
             const bool owned = bus->requestName(m_name);
             {
@@ -87,7 +87,7 @@ public:
     {
         if (!m_thread.joinable())
             return;
-        post([] { cutefish::base::EventLoop::current()->quit(); });
+        post([] { nord::base::EventLoop::current()->quit(); });
         m_thread.join();
         std::lock_guard guard(m_mutex);
         m_loop = nullptr;
@@ -107,7 +107,7 @@ private:
     std::thread m_thread;
     std::mutex m_mutex;
     std::condition_variable m_readyChanged;
-    cutefish::base::EventLoop* m_loop = nullptr;
+    nord::base::EventLoop* m_loop = nullptr;
     bool m_ready = false;
     bool m_owned = false;
 };
@@ -115,13 +115,13 @@ private:
 // Waits for a stopped service's name to leave the bus.
 inline bool waitForNameGone(const std::string& name)
 {
-    const cutefish::base::dbus::Proxy bus(cutefish::base::dbus::Connection::session(), "org.freedesktop.DBus",
+    const nord::base::dbus::Proxy bus(nord::base::dbus::Connection::session(), "org.freedesktop.DBus",
                                           "/org/freedesktop/DBus", "org.freedesktop.DBus");
     return waitFor([&] { return !bus.call("NameHasOwner", name).value<bool>().value_or(false); });
 }
 
 // The layout dump's line of the view with this name.
-inline std::string dumpLine(const cutefish::ui::Window& window, const std::string& name)
+inline std::string dumpLine(const nord::ui::Window& window, const std::string& name)
 {
     const std::string dump = window.layoutDump();
     const size_t at = dump.find("\"" + name + "\"");
@@ -132,7 +132,7 @@ inline std::string dumpLine(const cutefish::ui::Window& window, const std::strin
 }
 
 // The view's logical rect in window coordinates, from its device pixels.
-inline cutefish::ui::RectF windowRect(const cutefish::ui::Window& window, const std::string& name)
+inline nord::ui::RectF windowRect(const nord::ui::Window& window, const std::string& name)
 {
     const std::string line = dumpLine(window, name);
     const size_t device = line.find(" device ");
@@ -144,13 +144,13 @@ inline cutefish::ui::RectF windowRect(const cutefish::ui::Window& window, const 
     return {x / scale, y / scale, width / scale, height / scale};
 }
 
-inline bool isHidden(const cutefish::ui::Window& window, const std::string& name)
+inline bool isHidden(const nord::ui::Window& window, const std::string& name)
 {
     return dumpLine(window, name).ends_with(" hidden");
 }
 
-template<typename T = cutefish::ui::View>
-T* findView(cutefish::ui::View* view, const std::string& name)
+template<typename T = nord::ui::View>
+T* findView(nord::ui::View* view, const std::string& name)
 {
     if (view->name() == name)
         return dynamic_cast<T*>(view);
@@ -164,7 +164,7 @@ T* findView(cutefish::ui::View* view, const std::string& name)
 // Whether a session bus is there for services to run on.
 inline bool hasSessionBus()
 {
-    return cutefish::base::dbus::Connection::session() != nullptr;
+    return nord::base::dbus::Connection::session() != nullptr;
 }
 
 } // namespace settings::testing

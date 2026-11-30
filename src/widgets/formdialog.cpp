@@ -15,7 +15,7 @@
 #include "widgets/metrics.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
+using namespace nord::ui;
 
 namespace settings {
 
@@ -164,7 +164,7 @@ void FormDialog::close()
         return;
     // The window may be handling the event that closes it.
     std::shared_ptr<Window> window(std::move(m_window));
-    cutefish::base::EventLoop::current()->post([window] {});
+    nord::base::EventLoop::current()->post([window] {});
     if (onClosed)
         onClosed();
 }

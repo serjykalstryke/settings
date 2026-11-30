@@ -18,7 +18,7 @@
 #include "ui/text_field.h"
 #include "window/page.h"
 
-using namespace cutefish::ui;
+using namespace nord::ui;
 using namespace settings::network;
 
 namespace {

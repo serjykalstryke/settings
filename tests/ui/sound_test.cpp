@@ -36,9 +36,9 @@
 
 extern char** environ;
 
-using namespace cutefish;
-using namespace cutefish::audio;
-using namespace cutefish::ui;
+using namespace nord;
+using namespace nord::audio;
+using namespace nord::ui;
 using namespace settings;
 using namespace std::chrono_literals;
 

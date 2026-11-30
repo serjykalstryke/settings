@@ -27,8 +27,8 @@
 #include "window/pagelist.h"
 #include "window/sidebar.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
+using namespace nord::ui;
+using nord::i18n::tr;
 
 namespace settings {
 
@@ -160,14 +160,14 @@ public:
         // event is done with it.
         while (!pages->children().empty()) {
             std::shared_ptr<View> old = pages->takeChild(pages->children().front().get());
-            cutefish::base::EventLoop::current()->post([old] {});
+            nord::base::EventLoop::current()->post([old] {});
         }
         Page* view = page.get();
         pages->addChild(std::move(page));
         // FishUI's HeaderBackdrop over the page, under the header.
         if (backdrop) {
             std::shared_ptr<View> old = takeChild(backdrop);
-            cutefish::base::EventLoop::current()->post([old] {});
+            nord::base::EventLoop::current()->post([old] {});
         }
         backdrop = addChild<HeaderBackdrop>(view);
         backdrop->setBaseColor(backdropBase);
@@ -206,7 +206,7 @@ protected:
 
 SettingsWindow::SettingsWindow()
     : m_window(std::make_unique<Window>())
-    , m_revealTimer(std::make_unique<cutefish::base::Timer>())
+    , m_revealTimer(std::make_unique<nord::base::Timer>())
 {
     m_window->setTitle(tr("Settings"));
     m_window->resize({900, 610});

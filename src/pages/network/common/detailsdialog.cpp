@@ -19,10 +19,10 @@
 #include "widgets/metrics.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-namespace nm = cutefish::networkmanager;
+using namespace nord::ui;
+using nord::i18n::format;
+using nord::i18n::tr;
+namespace nm = nord::networkmanager;
 
 namespace settings::network {
 
@@ -227,7 +227,7 @@ void DetailsDialog::showIpSettings(bool shown)
         // Not destroyed from inside its own callback.
         std::shared_ptr<View> gone = m_content->takeChild(m_ipSettings);
         m_ipSettings = nullptr;
-        cutefish::base::EventLoop::current()->post([gone] {});
+        nord::base::EventLoop::current()->post([gone] {});
     }
     m_dialog->setBackVisible(shown);
     m_dialog->setTitle(shown ? std::string(tr("IP Settings")) : m_row.uniqueName);

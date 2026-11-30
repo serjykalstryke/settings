@@ -10,7 +10,7 @@
 #include "base/timer.h"
 #include "widgets/formdialog.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class ColumnLayout;
 class DialogButton;
 class Label;
@@ -35,15 +35,15 @@ private:
     void select(const std::string& code);
 
     Language& m_language;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
-    cutefish::base::Timer m_searchTimer;
+    std::vector<nord::base::Subscription> m_subscriptions;
+    nord::base::Timer m_searchTimer;
     SearchField* m_search;
-    cutefish::ui::ScrollView* m_scroll;
-    cutefish::ui::ColumnLayout* m_rows;
-    cutefish::ui::Label* m_empty;
-    cutefish::ui::Label* m_error;
-    cutefish::ui::DialogButton* m_cancel;
-    cutefish::ui::DialogButton* m_add;
+    nord::ui::ScrollView* m_scroll;
+    nord::ui::ColumnLayout* m_rows;
+    nord::ui::Label* m_empty;
+    nord::ui::Label* m_error;
+    nord::ui::DialogButton* m_cancel;
+    nord::ui::DialogButton* m_add;
     std::string m_selectedCode;
     bool m_adding = false;
 };

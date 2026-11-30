@@ -23,11 +23,11 @@
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-namespace nm = cutefish::networkmanager;
-namespace schema = cutefish::networkmanager::vpn::schema;
+using namespace nord::ui;
+using nord::i18n::format;
+using nord::i18n::tr;
+namespace nm = nord::networkmanager;
+namespace schema = nord::networkmanager::vpn::schema;
 
 namespace settings::network {
 
@@ -618,7 +618,7 @@ private:
             // The card holds the button being clicked.
             std::shared_ptr<View> gone = m_peers->takeChild(owner);
             update();
-            cutefish::base::EventLoop::current()->post([gone] {});
+            nord::base::EventLoop::current()->post([gone] {});
         };
         card.publicKey = addField(card.card, tr("Public key"), tr("Required"));
         card.publicKey->setText(peer.publicKey);

@@ -34,13 +34,13 @@ public:
     // An empty id turns the input method off.
     void select(const std::string& id);
 
-    cutefish::base::Signal<>& changed() { return m_service.changed; }
+    nord::base::Signal<>& changed() { return m_service.changed; }
 
 private:
     void refreshMethods();
 
     CompositorService m_service;
-    cutefish::base::Subscription m_serviceChanged;
+    nord::base::Subscription m_serviceChanged;
     bool m_wasAvailable = false;
     std::vector<Method> m_methods;
 };

@@ -11,7 +11,7 @@
 
 #include "cutefish/networkmanager/handler.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class ComboBox;
 class DialogButton;
 class GridLayout;
@@ -37,7 +37,7 @@ public:
 
     // An enterprise network in range; shows nothing once the access point is gone.
     void openNetwork(const std::string& accessPoint,
-                     const std::optional<cutefish::networkmanager::WirelessNetwork>& network);
+                     const std::optional<nord::networkmanager::WirelessNetwork>& network);
     void show();
     void close();
     bool isOpen() const;
@@ -49,10 +49,10 @@ public:
     bool canJoin() const;
     void join();
 
-    cutefish::ui::TextField* nameField() const { return m_name; }
-    cutefish::ui::ComboBox* securityBox() const { return m_security; }
-    cutefish::ui::TextField* userNameField() const { return m_userName; }
-    cutefish::ui::TextField* passwordField() const { return m_password; }
+    nord::ui::TextField* nameField() const { return m_name; }
+    nord::ui::ComboBox* securityBox() const { return m_security; }
+    nord::ui::TextField* userNameField() const { return m_userName; }
+    nord::ui::TextField* passwordField() const { return m_password; }
     FormDialog* dialog() const { return m_dialog.get(); }
 
     // Joining a hidden network: its name, the user name of an enterprise
@@ -78,18 +78,18 @@ private:
     // 192-bit networks sign in with EAP-TLS, which needs certificates no field asks for.
     bool m_needsCertificate = false;
 
-    cutefish::ui::GridLayout* m_form = nullptr;
-    std::vector<cutefish::ui::Label*> m_labels;
-    cutefish::ui::Label* m_nameLabel = nullptr;
-    cutefish::ui::TextField* m_name = nullptr;
-    cutefish::ui::Label* m_securityLabel = nullptr;
-    cutefish::ui::ComboBox* m_security = nullptr;
-    cutefish::ui::Label* m_userNameLabel = nullptr;
-    cutefish::ui::TextField* m_userName = nullptr;
-    cutefish::ui::Label* m_passwordLabel = nullptr;
-    cutefish::ui::TextField* m_password = nullptr;
-    cutefish::ui::Label* m_certificateNote = nullptr;
-    cutefish::ui::DialogButton* m_joinButton = nullptr;
+    nord::ui::GridLayout* m_form = nullptr;
+    std::vector<nord::ui::Label*> m_labels;
+    nord::ui::Label* m_nameLabel = nullptr;
+    nord::ui::TextField* m_name = nullptr;
+    nord::ui::Label* m_securityLabel = nullptr;
+    nord::ui::ComboBox* m_security = nullptr;
+    nord::ui::Label* m_userNameLabel = nullptr;
+    nord::ui::TextField* m_userName = nullptr;
+    nord::ui::Label* m_passwordLabel = nullptr;
+    nord::ui::TextField* m_password = nullptr;
+    nord::ui::Label* m_certificateNote = nullptr;
+    nord::ui::DialogButton* m_joinButton = nullptr;
 };
 
 } // namespace settings::network

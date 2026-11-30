@@ -12,7 +12,7 @@
 #include "base/mime_apps.h"
 
 namespace fs = std::filesystem;
-using namespace cutefish::base;
+using namespace nord::base;
 
 namespace settings {
 

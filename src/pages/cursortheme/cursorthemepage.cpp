@@ -21,9 +21,9 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace cutefish::ui;
-using cutefish::appearance::Appearance;
-using cutefish::i18n::tr;
+using namespace nord::ui;
+using nord::appearance::Appearance;
+using nord::i18n::tr;
 
 namespace settings {
 
@@ -105,7 +105,7 @@ private:
     }
 
     Appearance m_appearance;
-    cutefish::base::Subscription m_subscription;
+    nord::base::Subscription m_subscription;
     CursorTheme::List m_themes;
     std::vector<ImageSelectionItem*> m_items;
     RowSlider* m_slider;

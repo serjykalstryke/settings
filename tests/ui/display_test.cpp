@@ -28,10 +28,10 @@
 #include "window/page.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
-using namespace cutefish::base;
-using namespace cutefish::display;
-using namespace cutefish::ui;
+using namespace nord;
+using namespace nord::base;
+using namespace nord::display;
+using namespace nord::ui;
 using namespace settings;
 using namespace std::chrono_literals;
 

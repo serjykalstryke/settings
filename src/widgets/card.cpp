@@ -7,7 +7,7 @@
 #include "ui/theme.h"
 #include "widgets/metrics.h"
 
-using namespace cutefish::ui;
+using namespace nord::ui;
 
 namespace settings {
 

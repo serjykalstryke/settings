@@ -124,7 +124,7 @@ public:
     void setSocksProxyPort(const std::string& port);
 
     // The fields whose values changed, as Field bits.
-    cutefish::base::Signal<unsigned> changed;
+    nord::base::Signal<unsigned> changed;
 
 private:
     void watch();
@@ -133,10 +133,10 @@ private:
 
     ProxySettings m_settings;
     bool m_useSameProxy = false;
-    cutefish::base::FileWatch m_watch;
-    cutefish::base::Timer m_reloadTimer;
+    nord::base::FileWatch m_watch;
+    nord::base::Timer m_reloadTimer;
     // The page sets every field in a row on Save; one write covers them all.
-    cutefish::base::Timer m_saveTimer;
+    nord::base::Timer m_saveTimer;
 };
 
 } // namespace settings::network

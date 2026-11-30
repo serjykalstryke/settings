@@ -22,9 +22,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::appearance::Appearance;
-using cutefish::i18n::tr;
+using namespace nord::ui;
+using nord::appearance::Appearance;
+using nord::i18n::tr;
 
 namespace settings {
 
@@ -190,7 +190,7 @@ private:
     }
 
     Appearance m_appearance;
-    cutefish::base::Subscription m_subscription;
+    nord::base::Subscription m_subscription;
     ImageSelectionItem* m_light;
     ImageSelectionItem* m_dark;
     ImageSelectionItem* m_auto;

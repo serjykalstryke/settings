@@ -15,7 +15,7 @@
 #include "base/strings.h"
 #include "pages/language/language.h"
 
-using namespace cutefish::base;
+using namespace nord::base;
 
 namespace settings {
 

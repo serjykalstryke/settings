@@ -19,10 +19,10 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
-using cutefish::i18n::trc;
+using namespace nord;
+using namespace nord::ui;
+using nord::i18n::tr;
+using nord::i18n::trc;
 
 namespace settings {
 

@@ -16,8 +16,8 @@
 #include "base/paths.h"
 #include "base/settings.h"
 
-using namespace cutefish::base;
-using cutefish::i18n::tr;
+using namespace nord::base;
+using nord::i18n::tr;
 
 namespace settings {
 
@@ -75,7 +75,7 @@ std::vector<std::string> Language::preferredLanguageCodes(const std::string& con
 
 std::string Language::displayLanguage()
 {
-    return cutefish::base::Locale::system().name();
+    return nord::base::Locale::system().name();
 }
 
 std::vector<LanguageEntry> Language::catalog(const std::string& displayCode)

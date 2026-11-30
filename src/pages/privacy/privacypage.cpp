@@ -22,9 +22,9 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace cutefish::ui;
-using cutefish::base::ApplicationRegistry;
-using cutefish::i18n::tr;
+using namespace nord::ui;
+using nord::base::ApplicationRegistry;
+using nord::i18n::tr;
 
 namespace settings {
 
@@ -130,8 +130,8 @@ private:
     }
 
     ComputerControl m_control;
-    cutefish::base::Subscription m_subscription;
-    cutefish::base::Subscription m_registry;
+    nord::base::Subscription m_subscription;
+    nord::base::Subscription m_registry;
     Card* m_unavailable;
     Label* m_unavailableLabel;
     Card* m_empty;

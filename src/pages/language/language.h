@@ -47,12 +47,12 @@ public:
     void removeLanguage(int index);
     void moveLanguage(int from, int to);
 
-    cutefish::base::Signal<> preferredLanguagesChanged;
+    nord::base::Signal<> preferredLanguagesChanged;
     // The catalog arrived, the search changed or the preferred languages did.
-    cutefish::base::Signal<> availableLanguagesChanged;
-    cutefish::base::Signal<> loadingChanged;
-    cutefish::base::Signal<> savingChanged;
-    cutefish::base::Signal<> errorMessageChanged;
+    nord::base::Signal<> availableLanguagesChanged;
+    nord::base::Signal<> loadingChanged;
+    nord::base::Signal<> savingChanged;
+    nord::base::Signal<> errorMessageChanged;
 
     // The system's default language, until the user picks one.
     static std::string systemLanguage();
@@ -69,10 +69,10 @@ private:
     void saveLanguages(const std::vector<std::string>& codes);
 
     std::string m_configPath;
-    cutefish::base::dbus::Proxy m_service;
-    cutefish::base::dbus::Match m_changedMatch;
-    cutefish::base::dbus::PendingCall m_saveCall;
-    cutefish::base::Job m_catalogJob;
+    nord::base::dbus::Proxy m_service;
+    nord::base::dbus::Match m_changedMatch;
+    nord::base::dbus::PendingCall m_saveCall;
+    nord::base::Job m_catalogJob;
     std::vector<std::string> m_preferredCodes;
     std::vector<LanguageEntry> m_preferred;
     std::vector<LanguageEntry> m_catalog;

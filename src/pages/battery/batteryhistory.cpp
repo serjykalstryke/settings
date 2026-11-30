@@ -10,8 +10,8 @@
 
 #include "window/options.h"
 
-using cutefish::upower::Device;
-using cutefish::upower::HistorySample;
+using nord::upower::Device;
+using nord::upower::HistorySample;
 
 namespace settings {
 

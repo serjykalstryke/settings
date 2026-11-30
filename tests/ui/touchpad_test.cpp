@@ -13,8 +13,8 @@
 #include "widgets/sliderrow.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::base;
-using namespace cutefish::ui;
+using namespace nord::base;
+using namespace nord::ui;
 using namespace settings;
 using settings::testing::ServiceThread;
 using settings::testing::waitFor;

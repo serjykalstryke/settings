@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace cutefish::ui;
+using namespace nord::ui;
 
 namespace settings {
 

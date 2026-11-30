@@ -23,9 +23,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
+using namespace nord;
+using namespace nord::ui;
+using nord::i18n::tr;
 
 namespace settings {
 

@@ -34,14 +34,14 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
-using namespace cutefish::display;
-using namespace cutefish::ui;
+using namespace nord;
+using namespace nord::display;
+using namespace nord::ui;
 using namespace std::chrono_literals;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trc;
-using cutefish::i18n::trn;
+using nord::i18n::format;
+using nord::i18n::tr;
+using nord::i18n::trc;
+using nord::i18n::trn;
 
 namespace settings {
 

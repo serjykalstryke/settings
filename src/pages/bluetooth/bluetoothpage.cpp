@@ -27,11 +27,11 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
-using namespace cutefish::bluez;
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using namespace nord;
+using namespace nord::bluez;
+using namespace nord::ui;
+using nord::i18n::format;
+using nord::i18n::tr;
 
 namespace settings {
 

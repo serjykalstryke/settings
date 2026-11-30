@@ -7,8 +7,8 @@
 #include "cutefish/timedate/time_date.h"
 #include "pages/language/region.h"
 
-using namespace cutefish;
-using namespace cutefish::base;
+using namespace nord;
+using namespace nord::base;
 
 namespace settings {
 

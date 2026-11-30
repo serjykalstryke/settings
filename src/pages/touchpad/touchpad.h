@@ -48,7 +48,7 @@ public:
     bool twoFingerSecondaryClick() const;
     void setTwoFingerSecondaryClick(bool enabled);
 
-    cutefish::base::Signal<>& changed() { return m_service.changed; }
+    nord::base::Signal<>& changed() { return m_service.changed; }
 
 private:
     CompositorService m_service;

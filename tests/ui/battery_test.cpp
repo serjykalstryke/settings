@@ -18,8 +18,8 @@
 #include "window/page.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::upower::HistorySample;
+using namespace nord::ui;
+using nord::upower::HistorySample;
 using namespace settings;
 
 namespace {
@@ -166,10 +166,11 @@ TEST_F(BatteryPageTest, TheTitleCentresOnThePicker)
     View* page = settingsWindow->currentPage();
     const RectF range = findView(page, "battery:range")->geometry();
     const RectF title = findView(page, "battery:historytitle")->geometry();
-    // Where Qt's RowLayout puts it, measured with the QML: y 8 next to the 32
-    // high picker.
-    EXPECT_EQ(title.y, 8);
-    EXPECT_EQ(title.height, 17);
+    // Center the title independently of font metrics and pixel rounding.
+    EXPECT_GT(title.height, 0);
+    EXPECT_LE(title.height, range.height);
+    EXPECT_NEAR(title.y + title.height / 2.0,
+                range.y + range.height / 2.0, 0.5);
     EXPECT_EQ(range.y, 0);
 }
 

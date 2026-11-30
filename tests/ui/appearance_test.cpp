@@ -10,13 +10,13 @@
 // the Qt version's did.
 TEST(AppearanceClient, WaitsForTheServiceToReportAChange)
 {
-    cutefish::appearance::Appearance appearance;
+    nord::appearance::Appearance appearance;
     int changes = 0;
-    cutefish::base::Subscription subscription = appearance.changed.connect([&changes] { ++changes; });
+    nord::base::Subscription subscription = appearance.changed.connect([&changes] { ++changes; });
     const int accent = appearance.accentColor();
     appearance.setAccentColor(accent + 1);
-    appearance.setDarkModeSchedule(cutefish::appearance::Appearance::SunsetToSunrise);
+    appearance.setDarkModeSchedule(nord::appearance::Appearance::SunsetToSunrise);
     EXPECT_EQ(appearance.accentColor(), accent);
-    EXPECT_EQ(appearance.darkModeSchedule(), int(cutefish::appearance::Appearance::Never));
+    EXPECT_EQ(appearance.darkModeSchedule(), int(nord::appearance::Appearance::Never));
     EXPECT_EQ(changes, 0);
 }

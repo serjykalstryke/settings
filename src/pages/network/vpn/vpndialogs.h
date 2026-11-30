@@ -11,7 +11,7 @@
 #include "base/signal.h"
 #include "cutefish/networkmanager/handler.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class ColumnLayout;
 class ComboBox;
 class DialogButton;
@@ -39,7 +39,7 @@ class VpnEditor;
 class AddVpnDialog
 {
 public:
-    AddVpnDialog(SettingsWindow& window, cutefish::networkmanager::Handler& handler);
+    AddVpnDialog(SettingsWindow& window, nord::networkmanager::Handler& handler);
     ~AddVpnDialog();
 
     void show();
@@ -52,19 +52,19 @@ private:
     void update();
 
     SettingsWindow& m_window;
-    cutefish::networkmanager::Handler& m_handler;
+    nord::networkmanager::Handler& m_handler;
     std::unique_ptr<FormDialog> m_dialog;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::vector<nord::base::Subscription> m_subscriptions;
     // Read again each time the dialog opens, so a plugin installed meanwhile shows up.
-    std::vector<cutefish::networkmanager::vpn::Kind> m_kinds;
+    std::vector<nord::networkmanager::vpn::Kind> m_kinds;
     bool m_adding = false;
     std::string m_error;
-    cutefish::ui::Label* m_kindLabel = nullptr;
-    cutefish::ui::ComboBox* m_kindBox = nullptr;
+    nord::ui::Label* m_kindLabel = nullptr;
+    nord::ui::ComboBox* m_kindBox = nullptr;
     FormScroll* m_scroll = nullptr;
     VpnEditor* m_editor = nullptr;
-    cutefish::ui::Label* m_errorLabel = nullptr;
-    cutefish::ui::DialogButton* m_addButton = nullptr;
+    nord::ui::Label* m_errorLabel = nullptr;
+    nord::ui::DialogButton* m_addButton = nullptr;
 };
 
 // One VPN's settings, state, and the ways to export or remove it. Changes are
@@ -73,12 +73,12 @@ private:
 class VpnDetailsDialog
 {
 public:
-    VpnDetailsDialog(SettingsWindow& window, NetworkList& list, cutefish::networkmanager::Handler& handler,
+    VpnDetailsDialog(SettingsWindow& window, NetworkList& list, nord::networkmanager::Handler& handler,
                      std::string connectionPath);
     ~VpnDetailsDialog();
 
     void show();
-    cutefish::ui::DialogWindow* dialog() const { return m_dialog.get(); }
+    nord::ui::DialogWindow* dialog() const { return m_dialog.get(); }
 
 private:
     void update();
@@ -87,25 +87,25 @@ private:
 
     SettingsWindow& m_window;
     NetworkList& m_list;
-    cutefish::networkmanager::Handler& m_handler;
+    nord::networkmanager::Handler& m_handler;
     std::string m_connectionPath;
-    std::unique_ptr<cutefish::ui::DialogWindow> m_dialog;
-    std::unique_ptr<cutefish::ui::FileChooser> m_exportChooser;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::unique_ptr<nord::ui::DialogWindow> m_dialog;
+    std::unique_ptr<nord::ui::FileChooser> m_exportChooser;
+    std::vector<nord::base::Subscription> m_subscriptions;
     bool m_found = false;
     bool m_saving = false;
     std::string m_error;
     std::string m_statusMessage;
-    cutefish::ui::ColumnLayout* m_content = nullptr;
+    nord::ui::ColumnLayout* m_content = nullptr;
     FormScroll* m_scroll = nullptr;
     VpnEditor* m_editor = nullptr;
-    cutefish::ui::ColumnLayout* m_statusCard = nullptr;
+    nord::ui::ColumnLayout* m_statusCard = nullptr;
     InfoRow* m_type = nullptr;
     InfoRow* m_status = nullptr;
     InfoRow* m_address = nullptr;
     ListRow* m_export = nullptr;
-    cutefish::ui::Label* m_message = nullptr;
-    cutefish::ui::DialogButton* m_saveButton = nullptr;
+    nord::ui::Label* m_message = nullptr;
+    nord::ui::DialogButton* m_saveButton = nullptr;
 };
 
 } // namespace settings::network

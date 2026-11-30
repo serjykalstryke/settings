@@ -19,11 +19,11 @@
 #include "base/locale.h"
 #include "cutefish/timedate/time_date.h"
 
-using namespace cutefish;
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
+using namespace nord;
+using namespace nord::ui;
+using nord::i18n::format;
+using nord::i18n::tr;
+using nord::i18n::trn;
 
 namespace settings {
 

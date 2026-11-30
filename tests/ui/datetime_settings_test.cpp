@@ -15,8 +15,8 @@
 #include "input_test_support.h"
 #include "pages/datetime/time.h"
 
-using namespace cutefish;
-using namespace cutefish::base;
+using namespace nord;
+using namespace nord::base;
 using settings::testing::ServiceThread;
 using settings::testing::waitFor;
 

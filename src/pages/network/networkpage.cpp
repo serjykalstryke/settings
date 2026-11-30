@@ -12,9 +12,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
-namespace nm = cutefish::networkmanager;
+using namespace nord::ui;
+using nord::i18n::tr;
+namespace nm = nord::networkmanager;
 
 namespace settings::network {
 
@@ -57,7 +57,7 @@ private:
 
     nm::EnabledConnections m_enabled;
     nm::Handler m_handler;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::vector<nord::base::Subscription> m_subscriptions;
     NavigationItem* m_hotspot;
 };
 

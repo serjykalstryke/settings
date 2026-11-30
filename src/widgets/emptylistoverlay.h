@@ -5,14 +5,14 @@
 
 #include "ui/view.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 }
 
 namespace settings {
 
 // Gives every child its whole rect: a list, and an EmptyListOverlay over it.
-class StackView : public cutefish::ui::View
+class StackView : public nord::ui::View
 {
 protected:
     void layout() override;
@@ -20,18 +20,18 @@ protected:
 
 // A label in the disabled text colour, centred over a list without
 // scrolling with it: "Loading…", "Nothing found".
-class EmptyListOverlay : public cutefish::ui::View
+class EmptyListOverlay : public nord::ui::View
 {
 public:
     EmptyListOverlay();
 
-    cutefish::ui::Label* label() const { return m_label; }
+    nord::ui::Label* label() const { return m_label; }
 
 protected:
     void layout() override;
 
 private:
-    cutefish::ui::Label* m_label;
+    nord::ui::Label* m_label;
 };
 
 } // namespace settings

@@ -8,7 +8,7 @@
 #include "base/dbus.h"
 #include "base/signal.h"
 
-namespace cutefish::timedate {
+namespace nord::timedate {
 class TimeDate;
 }
 
@@ -20,7 +20,7 @@ class TimeSettings
 {
 public:
     // `configPath` is cutefish-services' settings.
-    explicit TimeSettings(cutefish::timedate::TimeDate& timeDate, std::string configPath = defaultConfigPath());
+    explicit TimeSettings(nord::timedate::TimeDate& timeDate, std::string configPath = defaultConfigPath());
 
     bool useNtp() const { return m_useNtp; }
     // Shows at once; a refused or cancelled password puts it back.
@@ -34,15 +34,15 @@ public:
 
     static std::string defaultConfigPath();
 
-    cutefish::base::Signal<> useNtpChanged;
-    cutefish::base::Signal<> twentyFourChanged;
+    nord::base::Signal<> useNtpChanged;
+    nord::base::Signal<> twentyFourChanged;
 
 private:
-    cutefish::timedate::TimeDate& m_timeDate;
-    cutefish::base::Subscription m_timeDateChanged;
+    nord::timedate::TimeDate& m_timeDate;
+    nord::base::Subscription m_timeDateChanged;
     std::string m_configPath;
-    cutefish::base::dbus::Proxy m_service;
-    cutefish::base::dbus::Match m_changedMatch;
+    nord::base::dbus::Proxy m_service;
+    nord::base::dbus::Match m_changedMatch;
     bool m_canNtp;
     bool m_useNtp;
     bool m_twentyFour;

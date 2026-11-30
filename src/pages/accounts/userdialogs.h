@@ -10,11 +10,11 @@
 #include "pages/accounts/passwordchanger.h"
 #include "widgets/formdialog.h"
 
-namespace cutefish::accounts {
+namespace nord::accounts {
 class AccountsManager;
 }
 
-namespace cutefish::ui {
+namespace nord::ui {
 class ComboBox;
 class DialogButton;
 class GridLayout;
@@ -43,13 +43,13 @@ private:
     void showError(const std::string& error);
 
     std::unique_ptr<PasswordChanger> m_changer;
-    cutefish::ui::GridLayout* m_form;
-    cutefish::ui::TextField* m_current = nullptr;
-    cutefish::ui::TextField* m_password;
-    cutefish::ui::TextField* m_verify;
-    cutefish::ui::Label* m_error = nullptr;
-    cutefish::ui::DialogButton* m_cancel;
-    cutefish::ui::DialogButton* m_change;
+    nord::ui::GridLayout* m_form;
+    nord::ui::TextField* m_current = nullptr;
+    nord::ui::TextField* m_password;
+    nord::ui::TextField* m_verify;
+    nord::ui::Label* m_error = nullptr;
+    nord::ui::DialogButton* m_cancel;
+    nord::ui::DialogButton* m_change;
 };
 
 // A new account: its name, password and type. Stays open, and refuses to
@@ -57,22 +57,22 @@ private:
 class AddUserDialog : public FormDialog
 {
 public:
-    AddUserDialog(SettingsWindow& parent, cutefish::accounts::AccountsManager& manager);
+    AddUserDialog(SettingsWindow& parent, nord::accounts::AccountsManager& manager);
 
 private:
     void update();
     void add();
     void setWaiting(bool waiting);
 
-    cutefish::accounts::AccountsManager& m_manager;
-    cutefish::ui::GridLayout* m_form;
-    cutefish::ui::TextField* m_name;
-    cutefish::ui::TextField* m_password;
-    cutefish::ui::TextField* m_verify;
-    cutefish::ui::ComboBox* m_type;
-    cutefish::ui::Label* m_error;
-    cutefish::ui::DialogButton* m_cancel;
-    cutefish::ui::DialogButton* m_add;
+    nord::accounts::AccountsManager& m_manager;
+    nord::ui::GridLayout* m_form;
+    nord::ui::TextField* m_name;
+    nord::ui::TextField* m_password;
+    nord::ui::TextField* m_verify;
+    nord::ui::ComboBox* m_type;
+    nord::ui::Label* m_error;
+    nord::ui::DialogButton* m_cancel;
+    nord::ui::DialogButton* m_add;
     bool m_waiting = false;
 };
 

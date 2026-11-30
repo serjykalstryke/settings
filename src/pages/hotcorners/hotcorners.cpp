@@ -8,8 +8,8 @@
 
 #include "base/i18n.h"
 
-using namespace cutefish::base;
-using cutefish::i18n::trc;
+using namespace nord::base;
+using nord::i18n::trc;
 
 namespace settings {
 

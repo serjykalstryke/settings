@@ -11,7 +11,7 @@
 
 #include "widgets/listrow.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Icon;
 class Label;
 class Menu;
@@ -23,7 +23,7 @@ namespace settings {
 // A list row's choice: FishUI's flat combo box, with no fill until the
 // pointer is over it or its menu is open. The chevron is smaller than a
 // framed box's and its drawing ends where a switch does.
-class RowComboBox : public cutefish::ui::View, public TrailingOverhang
+class RowComboBox : public nord::ui::View, public TrailingOverhang
 {
 public:
     struct Item
@@ -48,7 +48,7 @@ public:
     // Each row of the list in the font family its text names, as fontPreview.
     void setFontPreview(bool preview) { m_fontPreview = preview; }
 
-    cutefish::ui::SizeF sizeHint() const override;
+    nord::ui::SizeF sizeHint() const override;
     double trailingOverhang() const override;
     bool acceptsPointer() const override { return true; }
     bool acceptsFocus() const override { return true; }
@@ -58,12 +58,12 @@ public:
 
 protected:
     void layout() override;
-    void paint(cutefish::ui::Painter& painter) override;
+    void paint(nord::ui::Painter& painter) override;
     void enabledChanged() override;
     void pointerEnter() override;
     void pointerLeave() override;
-    void pointerPress(const cutefish::ui::PointerEvent& event) override;
-    bool keyPress(const cutefish::ui::KeyEvent& event) override;
+    void pointerPress(const nord::ui::PointerEvent& event) override;
+    bool keyPress(const nord::ui::KeyEvent& event) override;
 
 private:
     void update();
@@ -72,10 +72,10 @@ private:
     std::vector<Item> m_items;
     int m_current = -1;
     std::optional<std::string> m_displayText;
-    cutefish::ui::ThemeIcon* m_icon;
-    cutefish::ui::Label* m_label;
-    cutefish::ui::Icon* m_chevron;
-    std::unique_ptr<cutefish::ui::Menu> m_menu;
+    nord::ui::ThemeIcon* m_icon;
+    nord::ui::Label* m_label;
+    nord::ui::Icon* m_chevron;
+    std::unique_ptr<nord::ui::Menu> m_menu;
     bool m_hovered = false;
     bool m_fontPreview = false;
 };

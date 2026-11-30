@@ -25,12 +25,12 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace cutefish;
-using namespace cutefish::audio;
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trc;
+using namespace nord;
+using namespace nord::audio;
+using namespace nord::ui;
+using nord::i18n::format;
+using nord::i18n::tr;
+using nord::i18n::trc;
 
 namespace settings {
 

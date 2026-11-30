@@ -15,7 +15,7 @@
 #include "ui/window.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
+using namespace nord::ui;
 using namespace settings;
 
 static constexpr const char* kRules = R"(<?xml version="1.0" encoding="UTF-8"?>
@@ -55,7 +55,7 @@ TEST(KeyboardLayouts, ReadsLayoutsAndVariantsSortedByName)
     const int fd = mkstemp(path);
     ASSERT_GE(fd, 0);
     close(fd);
-    ASSERT_TRUE(cutefish::base::file::writeAtomically(path, kRules));
+    ASSERT_TRUE(nord::base::file::writeAtomically(path, kRules));
     const std::vector<KeyboardLayout> layouts = readKeyboardLayouts(path);
     unlink(path);
 

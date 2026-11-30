@@ -11,7 +11,7 @@
 #include "cutefish/accounts/user_account.h"
 #include "widgets/formdialog.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class DialogButton;
 class FileChooser;
 }
@@ -26,7 +26,7 @@ class PictureTile;
 class PictureDialog : public FormDialog
 {
 public:
-    PictureDialog(SettingsWindow& parent, std::shared_ptr<cutefish::accounts::UserAccount> account);
+    PictureDialog(SettingsWindow& parent, std::shared_ptr<nord::accounts::UserAccount> account);
     ~PictureDialog() override;
 
     // The picture given to the account, before the service has copied it.
@@ -37,13 +37,13 @@ private:
     void chooseFile();
     void save();
 
-    std::shared_ptr<cutefish::accounts::UserAccount> m_account;
+    std::shared_ptr<nord::accounts::UserAccount> m_account;
     PicturePreview* m_preview;
     std::vector<PictureTile*> m_tiles;
     std::string m_initial;
     std::string m_selected;
-    cutefish::ui::DialogButton* m_save;
-    std::unique_ptr<cutefish::ui::FileChooser> m_chooser;
+    nord::ui::DialogButton* m_save;
+    std::unique_ptr<nord::ui::FileChooser> m_chooser;
 };
 
 } // namespace settings

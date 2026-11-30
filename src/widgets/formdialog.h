@@ -11,7 +11,7 @@
 #include "ui/color_mixer.h"
 #include "ui/geometry.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class ColumnLayout;
 class Label;
 class RowLayout;
@@ -37,15 +37,15 @@ public:
     FormDialog(const FormDialog&) = delete;
     FormDialog& operator=(const FormDialog&) = delete;
 
-    cutefish::ui::Window* window() const { return m_window.get(); }
+    nord::ui::Window* window() const { return m_window.get(); }
     // The dialog's ColumnLayout, inside its padding: the title first, then
     // what goes under it, with the dialog's spacing.
-    cutefish::ui::ColumnLayout* content() const;
-    cutefish::ui::Label* titleLabel() const;
+    nord::ui::ColumnLayout* content() const;
+    nord::ui::Label* titleLabel() const;
     void setTitle(std::string title);
     // A RowLayout of buttons aligned to the right, as the last item of the
     // content.
-    cutefish::ui::RowLayout* addButtonRow();
+    nord::ui::RowLayout* addButtonRow();
 
     // A fixed height lets the content's filling items share the space.
     void setFixedHeight(double height);
@@ -53,7 +53,7 @@ public:
     // starts at the content's edge.
     void setCloseVisible(bool visible);
     // Unset: the theme's second background colour.
-    void setBackgroundColor(std::optional<cutefish::ui::ColorRecipe> color);
+    void setBackgroundColor(std::optional<nord::ui::ColorRecipe> color);
 
     void show();
     // Asks canClose first, as the close button and Escape do.
@@ -68,11 +68,11 @@ public:
     std::function<void()> onClosed;
 
 private:
-    std::unique_ptr<cutefish::ui::Window> m_window;
+    std::unique_ptr<nord::ui::Window> m_window;
     FormRoot* m_root;
     double m_width;
     double m_fixedHeight = 0;
-    std::optional<cutefish::ui::ColorRecipe> m_background;
+    std::optional<nord::ui::ColorRecipe> m_background;
 };
 
 } // namespace settings

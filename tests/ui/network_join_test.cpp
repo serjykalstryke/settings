@@ -16,7 +16,7 @@
 
 using namespace settings;
 using namespace settings::network;
-namespace nm = cutefish::networkmanager;
+namespace nm = nord::networkmanager;
 
 namespace {
 

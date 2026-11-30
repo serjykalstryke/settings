@@ -27,7 +27,7 @@ public:
     void setACPreventSleep(bool prevent);
 
 private:
-    cutefish::base::dbus::Proxy m_service;
+    nord::base::dbus::Proxy m_service;
     int m_batteryScreenOff;
     int m_acScreenOff;
     bool m_acPreventSleep;

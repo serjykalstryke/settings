@@ -12,7 +12,7 @@
 #include "pages/shortcuts/shortcutsmodel.h"
 #include "widgets/formdialog.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class ColumnLayout;
 class DialogButton;
 class Label;
@@ -34,8 +34,8 @@ public:
     ~ShortcutEditDialog() override;
 
     // What the recorder does with a key, from the keyboard or a test.
-    void keyPressed(const cutefish::ui::KeyEvent& event);
-    void keyReleased(const cutefish::ui::KeyEvent& event);
+    void keyPressed(const nord::ui::KeyEvent& event);
+    void keyReleased(const nord::ui::KeyEvent& event);
     void startRecording(std::optional<ShortcutsModel::Accelerator> replacing);
     void stopRecording();
     bool isRecording() const { return m_recording; }
@@ -51,7 +51,7 @@ private:
 
     ShortcutsModel& m_model;
     std::string m_action;
-    cutefish::base::Subscription m_modelChanged;
+    nord::base::Subscription m_modelChanged;
     std::vector<ShortcutsModel::Accelerator> m_accelerators;
     bool m_isDefault = true;
     bool m_recording = false;
@@ -64,12 +64,12 @@ private:
     // it records the Meta tap, which is how the launcher key is bound.
     bool m_metaTapCandidate = false;
 
-    cutefish::ui::Label* m_noShortcut;
-    cutefish::ui::ColumnLayout* m_list;
+    nord::ui::Label* m_noShortcut;
+    nord::ui::ColumnLayout* m_list;
     ShortcutRecorder* m_recorder;
-    cutefish::ui::Label* m_messageLabel;
-    cutefish::ui::DialogButton* m_add;
-    cutefish::ui::DialogButton* m_restore;
+    nord::ui::Label* m_messageLabel;
+    nord::ui::DialogButton* m_add;
+    nord::ui::DialogButton* m_restore;
 };
 
 } // namespace settings

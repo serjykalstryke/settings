@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 include(CTest)
 
-find_package(CutefishToolkit REQUIRED)
+find_package(NordToolkit REQUIRED)
 
 # Where the pictures are looked up; a scratch build that is never installed
 # can point it at src/ instead.
@@ -60,7 +60,7 @@ add_library(settings-ui OBJECT
 )
 target_include_directories(settings-ui PUBLIC src)
 target_compile_definitions(settings-ui PUBLIC SETTINGS_DATA_DIR="${SETTINGS_DATA_DIR}")
-target_link_libraries(settings-ui PUBLIC Cutefish::Toolkit)
+target_link_libraries(settings-ui PUBLIC Nord::Toolkit)
 
 # A page's own dependencies: src/pages/<page>/page.cmake finds and links
 # them to settings-ui.
@@ -76,7 +76,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE settings-ui)
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(DIRECTORY src/images/ DESTINATION ${SETTINGS_DATA_DIR}/images)
 
-cutefish_add_translations(cutefish-settings SOURCES src DESKTOP_FILES cutefish-settings.desktop)
+nord_add_translations(cutefish-settings SOURCES src DESKTOP_FILES cutefish-settings.desktop)
 install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/cutefish-settings.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications

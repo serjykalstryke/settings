@@ -12,7 +12,7 @@
 #include "cutefish/accounts/user_account.h"
 #include "widgets/listrow.h"
 
-namespace cutefish::ui {
+namespace nord::ui {
 class Label;
 }
 
@@ -26,10 +26,10 @@ class UserAvatar;
 class UserRow : public ListRow
 {
 public:
-    UserRow(std::shared_ptr<cutefish::accounts::UserAccount> account, int64_t loggedInUid);
+    UserRow(std::shared_ptr<nord::accounts::UserAccount> account, int64_t loggedInUid);
     ~UserRow() override;
 
-    const std::shared_ptr<cutefish::accounts::UserAccount>& account() const { return m_account; }
+    const std::shared_ptr<nord::accounts::UserAccount>& account() const { return m_account; }
     // Shows a picture before the account has it.
     void showPicture(const std::string& path);
 
@@ -42,18 +42,18 @@ protected:
 private:
     void update();
 
-    std::shared_ptr<cutefish::accounts::UserAccount> m_account;
+    std::shared_ptr<nord::accounts::UserAccount> m_account;
     int64_t m_loggedInUid;
-    cutefish::base::Subscription m_changed;
+    nord::base::Subscription m_changed;
     UserAvatar* m_avatar;
-    cutefish::ui::Label* m_userName;
-    cutefish::ui::Label* m_realName;
-    cutefish::ui::Label* m_loggedIn;
+    nord::ui::Label* m_userName;
+    nord::ui::Label* m_realName;
+    nord::ui::Label* m_loggedIn;
     IconButton* m_info;
 };
 
 // The accounts in the service's order, the one logged in first.
-std::vector<std::shared_ptr<cutefish::accounts::UserAccount>>
-loggedInFirst(const std::vector<std::shared_ptr<cutefish::accounts::UserAccount>>& accounts, int64_t loggedInUid);
+std::vector<std::shared_ptr<nord::accounts::UserAccount>>
+loggedInFirst(const std::vector<std::shared_ptr<nord::accounts::UserAccount>>& accounts, int64_t loggedInUid);
 
 } // namespace settings

@@ -18,10 +18,10 @@
 #include "pages/battery/timeformat.h"
 #include "window/options.h"
 
-using namespace cutefish;
-using namespace cutefish::base;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using namespace nord;
+using namespace nord::base;
+using nord::i18n::format;
+using nord::i18n::tr;
 
 namespace settings {
 

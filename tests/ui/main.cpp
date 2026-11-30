@@ -9,7 +9,7 @@
 int main(int argc, char** argv)
 {
     testing::InitGoogleTest(&argc, argv);
-    cutefish::ui::Application application(argc, argv, cutefish::ui::Application::Platform::Headless);
+    nord::ui::Application application(argc, argv, nord::ui::Application::Platform::Headless);
     settings::setDataDirectory(SETTINGS_SOURCE_DIR);
     return RUN_ALL_TESTS();
 }

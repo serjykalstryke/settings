@@ -12,7 +12,7 @@
 #include "ui/test_input.h"
 #include "widgets/sliderrow.h"
 
-using namespace cutefish::ui;
+using namespace nord::ui;
 using settings::SliderRow;
 using settings::testing::findView;
 using settings::testing::waitFor;

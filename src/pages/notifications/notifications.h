@@ -40,17 +40,17 @@ public:
     // The list is not updated here: the shell's applicationsChanged reloads it.
     void setApplicationMode(const std::string& key, int mode);
 
-    cutefish::base::Signal<> doNotDisturbChanged;
-    cutefish::base::Signal<> applicationsChanged;
+    nord::base::Signal<> doNotDisturbChanged;
+    nord::base::Signal<> applicationsChanged;
 
 private:
     void loadApplications();
 
-    cutefish::base::dbus::Proxy m_shell;
-    cutefish::base::dbus::Match m_doNotDisturbMatch;
-    cutefish::base::dbus::Match m_applicationsMatch;
-    cutefish::base::dbus::PendingCall m_doNotDisturbCall;
-    cutefish::base::dbus::PendingCall m_applicationsCall;
+    nord::base::dbus::Proxy m_shell;
+    nord::base::dbus::Match m_doNotDisturbMatch;
+    nord::base::dbus::Match m_applicationsMatch;
+    nord::base::dbus::PendingCall m_doNotDisturbCall;
+    nord::base::dbus::PendingCall m_applicationsCall;
     bool m_doNotDisturb = false;
     std::vector<Application> m_applications;
 };

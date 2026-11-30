@@ -19,9 +19,9 @@
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
-namespace nm = cutefish::networkmanager;
+using namespace nord::ui;
+using nord::i18n::tr;
+namespace nm = nord::networkmanager;
 
 namespace settings::network {
 
@@ -265,7 +265,7 @@ void IpSettingsView::update()
 void IpSettingsView::layout()
 {
     const Theme& theme = Theme::current();
-    m_message->setColor(m_problem ? cutefish::ui::accent::red : theme.disabledText);
+    m_message->setColor(m_problem ? nord::ui::accent::red : theme.disabledText);
 
     double labelWidth = 0;
     for (const Label* label : m_fieldLabels)

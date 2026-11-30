@@ -30,7 +30,7 @@ public:
     double pointerAcceleration() const;
     void setPointerAcceleration(double value);
 
-    cutefish::base::Signal<>& changed() { return m_service.changed; }
+    nord::base::Signal<>& changed() { return m_service.changed; }
 
 private:
     CompositorService m_service;

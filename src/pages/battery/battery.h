@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace cutefish::upower {
+namespace nord::upower {
 class BatteryStatus;
 class Device;
 }
@@ -64,13 +64,13 @@ public:
     bool chargeLimitHeld() const;
     void setChargeLimitEnabled(bool enabled);
 
-    cutefish::base::Signal<> readyChanged;
-    cutefish::base::Signal<> availableChanged;
-    cutefish::base::Signal<> batteriesChanged;
-    cutefish::base::Signal<> capacityChanged;
-    cutefish::base::Signal<> lastChargedChanged;
-    cutefish::base::Signal<> udiChanged;
-    cutefish::base::Signal<> chargeLimitChanged;
+    nord::base::Signal<> readyChanged;
+    nord::base::Signal<> availableChanged;
+    nord::base::Signal<> batteriesChanged;
+    nord::base::Signal<> capacityChanged;
+    nord::base::Signal<> lastChargedChanged;
+    nord::base::Signal<> udiChanged;
+    nord::base::Signal<> chargeLimitChanged;
 
 private:
     void watchBatteries();
@@ -78,13 +78,13 @@ private:
     void readKernelChargeLimits();
 
     bool m_mock;
-    std::shared_ptr<cutefish::upower::BatteryStatus> m_status;
+    std::shared_ptr<nord::upower::BatteryStatus> m_status;
     std::vector<std::string> m_batteries;
     // One for each of m_batteries.
-    std::vector<std::unique_ptr<cutefish::upower::Device>> m_devices;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
-    std::vector<cutefish::base::Subscription> m_deviceSubscriptions;
-    cutefish::base::Timer m_recheck;
+    std::vector<std::unique_ptr<nord::upower::Device>> m_devices;
+    std::vector<nord::base::Subscription> m_subscriptions;
+    std::vector<nord::base::Subscription> m_deviceSubscriptions;
+    nord::base::Timer m_recheck;
     int m_current = 0;
 
     bool m_chargeLimitSupported = false;

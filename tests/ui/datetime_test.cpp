@@ -16,7 +16,7 @@
 #include "ui/window.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
+using namespace nord;
 using namespace settings;
 
 namespace {

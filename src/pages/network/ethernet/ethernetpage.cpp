@@ -20,9 +20,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
-namespace nm = cutefish::networkmanager;
+using namespace nord::ui;
+using nord::i18n::tr;
+namespace nm = nord::networkmanager;
 
 namespace settings::network {
 
@@ -142,7 +142,7 @@ private:
     NetworkList m_list;
     nm::EnabledConnections m_enabled;
     nm::Handler m_handler;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::vector<nord::base::Subscription> m_subscriptions;
     std::unique_ptr<DetailsDialog> m_details;
     Card* m_card;
     SwitchRow* m_switch;
@@ -178,7 +178,7 @@ private:
 
     NetworkList m_list;
     nm::EnabledConnections m_enabled;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::vector<nord::base::Subscription> m_subscriptions;
     AvailabilityCallback m_callback;
     bool m_reported = false;
     bool m_available = false;

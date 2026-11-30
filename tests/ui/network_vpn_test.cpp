@@ -15,8 +15,8 @@
 #include "ui/window.h"
 
 using namespace settings::network;
-namespace nm = cutefish::networkmanager;
-namespace schema = cutefish::networkmanager::vpn::schema;
+namespace nm = nord::networkmanager;
+namespace schema = nord::networkmanager::vpn::schema;
 
 static nm::VpnForm openVpnForm(const std::map<std::string, std::string>& data)
 {
@@ -102,7 +102,7 @@ TEST(VpnEditor, RemovingAWireGuardPeerKeepsTheOthers)
     form.kind = "wireguard";
     form.installed = true;
     form.wireguard.peers = {{.publicKey = "first"}, {.publicKey = "second"}};
-    cutefish::ui::Window window;
+    nord::ui::Window window;
     auto content = std::make_unique<VpnEditor>();
     VpnEditor* editor = content.get();
     window.setContentView(std::move(content));
@@ -110,9 +110,9 @@ TEST(VpnEditor, RemovingAWireGuardPeerKeepsTheOthers)
     editor->load(form);
     window.grab();
 
-    cutefish::ui::View* remove = nullptr;
-    const std::function<void(cutefish::ui::View*)> findRemove = [&](cutefish::ui::View* view) {
-        auto* label = dynamic_cast<cutefish::ui::Label*>(view);
+    nord::ui::View* remove = nullptr;
+    const std::function<void(nord::ui::View*)> findRemove = [&](nord::ui::View* view) {
+        auto* label = dynamic_cast<nord::ui::Label*>(view);
         if (!remove && label && label->text() == "Remove")
             remove = view->parent();
         for (const auto& child : view->children())
@@ -121,8 +121,8 @@ TEST(VpnEditor, RemovingAWireGuardPeerKeepsTheOthers)
     findRemove(editor);
     ASSERT_NE(remove, nullptr);
     // The button goes with the peer's card it sits in.
-    const cutefish::ui::PointF origin = remove->mapToWindow({0, 0});
-    cutefish::ui::TestInput::click(window, {origin.x + remove->geometry().width / 2,
+    const nord::ui::PointF origin = remove->mapToWindow({0, 0});
+    nord::ui::TestInput::click(window, {origin.x + remove->geometry().width / 2,
                                             origin.y + remove->geometry().height / 2});
 
     const nm::VpnValues values = editor->collect();
