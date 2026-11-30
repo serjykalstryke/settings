@@ -6,7 +6,7 @@
 #include "ui/icon.h"
 #include "ui/progress_bar.h"
 #include "ui/theme.h"
-#include "widgets/iconbutton.h"
+#include "ui/round_image_button.h"
 
 using namespace nord::ui;
 namespace nm = nord::networkmanager;
@@ -42,7 +42,7 @@ WifiRow::WifiRow()
     m_busy->setLayoutHints({.preferredWidth = 18, .preferredHeight = 18});
     m_check = addContent<Icon>("check", 16);
     m_lock = addContent<Icon>("lock", 16);
-    m_info = addContent<IconButton>("info", 20);
+    m_info = addContent<nord::ui::RoundImageButton>("info", 20);
     m_info->onClicked = [this] {
         if (onInfo)
             onInfo(this);
@@ -67,7 +67,6 @@ void WifiRow::layout()
 {
     const Color highlight = Theme::current().highlight;
     m_check->setColor(highlight);
-    m_info->setColor(highlight);
     ListRow::layout();
 }
 

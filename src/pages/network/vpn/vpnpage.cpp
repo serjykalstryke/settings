@@ -15,7 +15,7 @@
 #include "ui/switch.h"
 #include "ui/theme.h"
 #include "widgets/card.h"
-#include "widgets/iconbutton.h"
+#include "ui/round_image_button.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "window/page.h"
@@ -59,7 +59,7 @@ public:
             // The switch shows what NetworkManager reports, not what was asked for.
             m_switch->setChecked(isUp());
         };
-        m_info = addContent<IconButton>("info", 20);
+        m_info = addContent<nord::ui::RoundImageButton>("info", 20);
         m_info->onClicked = [this] {
             if (onClicked)
                 onClicked();
@@ -105,7 +105,6 @@ protected:
         m_name->setColor(isEnabled() ? theme.text : theme.disabledText);
         m_detail->setColor(m_problem ? accent::red : theme.disabledText);
         m_detail->setFontSize(std::max(1.0, theme.fontSize() - 1));
-        m_info->setColor(theme.highlight);
         ListRow::layout();
     }
 
@@ -116,7 +115,7 @@ private:
     bool m_problem = false;
     BusyIndicator* m_busy;
     Switch* m_switch;
-    IconButton* m_info;
+    nord::ui::RoundImageButton* m_info;
 };
 
 // The VPNs set up on this machine, each with its own switch, and ways to add

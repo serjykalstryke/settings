@@ -23,7 +23,7 @@
 #include "ui/text_field.h"
 #include "ui/window.h"
 #include "widgets/card.h"
-#include "widgets/iconbutton.h"
+#include "ui/round_image_button.h"
 #include "window/settingswindow.h"
 #include "input_test_support.h"
 
@@ -201,7 +201,7 @@ TEST(Accounts, ARowIsThePictureAndNamesWithAnInfoButton)
     EXPECT_EQ(pictureOrigin.x - rowOrigin.x, 16);
     EXPECT_EQ(pictureOrigin.y - rowOrigin.y, 16);
     EXPECT_EQ(rowOrigin.y + row.height - (pictureOrigin.y + 48), 16);
-    IconButton* info = find<IconButton>(fixture.row);
+    nord::ui::RoundImageButton* info = find<nord::ui::RoundImageButton>(fixture.row);
     ASSERT_TRUE(info);
     // At the end of the row, centred on it as the picture is.
     const PointF picture = centre(fixture.avatar());

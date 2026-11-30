@@ -18,7 +18,7 @@
 #include "ui/path.h"
 #include "ui/theme.h"
 #include "ui/window.h"
-#include "widgets/iconbutton.h"
+#include "ui/round_image_button.h"
 #include "widgets/metrics.h"
 
 using namespace nord;
@@ -192,7 +192,7 @@ UserRow::UserRow(std::shared_ptr<accounts::UserAccount> account, int64_t loggedI
     m_realName = addContent<Label>();
     addContent<View>()->setLayoutHints({.fillWidth = true});
     m_loggedIn = addContent<Label>(tr("Logged in"));
-    m_info = addContent<IconButton>("info", 20);
+    m_info = addContent<nord::ui::RoundImageButton>("info", 20);
     m_info->onClicked = [this] {
         if (onInfo)
             onInfo();
@@ -218,7 +218,6 @@ void UserRow::layout()
     const Theme& theme = Theme::current();
     m_realName->setColor(theme.disabledText);
     m_loggedIn->setColor(theme.disabledText);
-    m_info->setColor(theme.highlight);
     ListRow::layout();
 }
 

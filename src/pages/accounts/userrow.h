@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "ui/round_image_button.h"
+
 #include <functional>
 #include <memory>
 #include <string>
@@ -18,7 +20,6 @@ class Label;
 
 namespace settings {
 
-class IconButton;
 class UserAvatar;
 
 // One account on the Users page: its picture, names and whether it is the
@@ -49,7 +50,7 @@ private:
     nord::ui::Label* m_userName;
     nord::ui::Label* m_realName;
     nord::ui::Label* m_loggedIn;
-    IconButton* m_info;
+    nord::ui::RoundImageButton* m_info;
 };
 
 // The accounts in the service's order, the one logged in first.

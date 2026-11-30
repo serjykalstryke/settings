@@ -19,7 +19,7 @@
 #include "ui/switch.h"
 #include "ui/theme.h"
 #include "widgets/card.h"
-#include "widgets/iconbutton.h"
+#include "ui/round_image_button.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/sections.h"
@@ -80,7 +80,7 @@ public:
             else
                 m_device->disconnectFromDevice();
         };
-        m_info = addContent<IconButton>("info", 20);
+        m_info = addContent<nord::ui::RoundImageButton>("info", 20);
         m_info->onClicked = [this, showDetails = std::move(showDetails)] { showDetails(m_device); };
         onHoveredChanged = [this] {
             if (!isHovered())
@@ -133,7 +133,6 @@ protected:
     {
         const Theme& theme = Theme::current();
         m_status->setFontSize(std::max(1.0, theme.fontSize() - 1));
-        m_info->setColor(theme.highlight);
         ListRow::layout();
     }
 
@@ -150,7 +149,7 @@ private:
     Label* m_status;
     BusyIndicator* m_busy;
     Button* m_action;
-    IconButton* m_info;
+    nord::ui::RoundImageButton* m_info;
     bool m_revealed = false;
 };
 
@@ -246,12 +245,12 @@ public:
     {
         setName("adapter:" + m_adapter->path());
         m_state = addContent<SecondaryLabel>();
-        m_info = addContent<IconButton>("info", 20);
+        m_info = addContent<nord::ui::RoundImageButton>("info", 20);
         update();
     }
 
     const std::shared_ptr<BluetoothObject>& adapter() const { return m_adapter; }
-    IconButton* info() const { return m_info; }
+    nord::ui::RoundImageButton* info() const { return m_info; }
 
     void update()
     {
@@ -262,14 +261,13 @@ public:
 protected:
     void layout() override
     {
-        m_info->setColor(Theme::current().highlight);
         ListRow::layout();
     }
 
 private:
     std::shared_ptr<BluetoothObject> m_adapter;
     Label* m_state;
-    IconButton* m_info;
+    nord::ui::RoundImageButton* m_info;
 };
 
 class BluetoothPage : public Page

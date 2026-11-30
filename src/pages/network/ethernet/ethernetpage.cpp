@@ -11,7 +11,7 @@
 #include "ui/cell_layout.h"
 #include "ui/theme.h"
 #include "widgets/card.h"
-#include "widgets/iconbutton.h"
+#include "ui/round_image_button.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
@@ -38,7 +38,7 @@ public:
         m_icon = setLeading<Picture>();
         m_icon->setLayoutHints({.preferredWidth = 18, .preferredHeight = 18});
         m_check = addContent<Icon>("check", 16);
-        m_info = addContent<IconButton>("info", 20);
+        m_info = addContent<nord::ui::RoundImageButton>("info", 20);
         m_info->onClicked = [this] {
             if (onInfo)
                 onInfo(m_item);
@@ -63,7 +63,6 @@ protected:
         const Theme& theme = Theme::current();
         m_icon->setPath(dataPath(std::string("images/") + (theme.darkMode ? "dark/" : "light/") + "network-wired.svg"));
         m_check->setColor(theme.highlight);
-        m_info->setColor(theme.highlight);
         ListRow::layout();
     }
 
@@ -71,7 +70,7 @@ private:
     nm::NetworkItem m_item;
     Picture* m_icon;
     Icon* m_check;
-    IconButton* m_info;
+    nord::ui::RoundImageButton* m_info;
 };
 
 class EthernetPage : public Page

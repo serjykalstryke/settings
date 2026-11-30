@@ -15,7 +15,7 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 #include "widgets/card.h"
-#include "widgets/iconbutton.h"
+#include "ui/round_image_button.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "window/page.h"
@@ -44,13 +44,13 @@ public:
         field = addChild<TextField>();
         const Theme& theme = Theme::current();
         field->setTextMargins(theme.largeSpacing, theme.largeSpacing + kGenerateSize + theme.smallSpacing);
-        generate = addChild<IconButton>("refresh", kGenerateSize);
+        generate = addChild<nord::ui::RoundImageButton>("refresh", kGenerateSize);
     }
 
     SizeF sizeHint() const override { return field->sizeHint(); }
 
     TextField* field;
-    IconButton* generate;
+    nord::ui::RoundImageButton* generate;
 
 protected:
     void layout() override
@@ -60,7 +60,6 @@ protected:
         const double right = theme.largeSpacing + metrics::trailingGlyphMargin("refresh", kGenerateSize);
         generate->setGeometry({geometry().width - right - kGenerateSize,
                                rounding::centeredStart(geometry().height, kGenerateSize), kGenerateSize, kGenerateSize});
-        generate->setColor(theme.highlight);
     }
 };
 

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "ui/round_image_button.h"
+
 #include <functional>
 #include <map>
 #include <memory>
@@ -18,7 +20,6 @@ class Icon;
 }
 
 namespace settings {
-class IconButton;
 }
 
 namespace settings::network {
@@ -86,7 +87,7 @@ private:
     nord::ui::BusyIndicator* m_busy;
     nord::ui::Icon* m_check;
     nord::ui::Icon* m_lock;
-    IconButton* m_info;
+    nord::ui::RoundImageButton* m_info;
 };
 
 // Joined with a user name, which the join window asks for.
