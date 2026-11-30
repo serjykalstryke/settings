@@ -16,6 +16,7 @@
 #include "ui/sidebar.h"
 #include "ui/scroll_view.h"
 #include "ui/theme.h"
+#include "ui/softglass_palette.h"
 #include "ui/window.h"
 #include "widgets/card.h"
 #include "widgets/colors.h"
@@ -62,7 +63,11 @@ public:
 protected:
     void layout() override
     {
-        m_label->setColor(Theme::current().disabledText);
+        const Theme& theme = Theme::current();
+        m_label->setColor(
+            theme.palette
+                ? softGlassColors(*theme.palette, theme.darkMode).navMuted
+                : theme.disabledText);
         const SizeF label = m_label->sizeHint();
         m_label->setGeometry({metrics::sidebarItemPadding, metrics::sidebarCategorySpacing,
                               std::max(0.0, geometry().width - 2 * metrics::sidebarItemPadding), label.height});
@@ -485,7 +490,10 @@ void Sidebar::layout()
     const double listTop = searchTop + kSearchHeight;
     m_listScroll->setGeometry({0, listTop, width, height - listTop});
     m_resultsScroll->setGeometry({0, listTop, width, height - listTop});
-    m_noResults->setColor(theme.disabledText);
+    m_noResults->setColor(
+        theme.palette
+            ? softGlassColors(*theme.palette, theme.darkMode).navText
+            : theme.disabledText);
     const SizeF noResults = m_noResults->sizeHint();
     m_noResults->setGeometry({std::round((width - noResults.width) / 2), listTop + metrics::sidebarCategorySpacing,
                               noResults.width, noResults.height});
