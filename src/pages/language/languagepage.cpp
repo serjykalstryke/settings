@@ -20,7 +20,7 @@
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
-#include "widgets/rowcombobox.h"
+#include "ui/combo_box.h"
 #include "widgets/sections.h"
 #include "window/page.h"
 #include "window/pagelist.h"
@@ -138,13 +138,13 @@ private:
 
         ListRow* weekRow = card->addChild<ListRow>(tr("First day of week"));
         weekRow->setInteractive(false);
-        m_firstDay = weekRow->addContent<RowComboBox>();
+        m_firstDay = weekRow->addContent<nord::ui::ComboBox>();
         m_firstDay->setName("region:first-day");
         m_firstDay->onActivated = [this](int index) { m_region.setFirstDayOfWeek(index); };
 
         ListRow* measurementRow = card->addChild<ListRow>(tr("Measurement system"));
         measurementRow->setInteractive(false);
-        m_measurement = measurementRow->addContent<RowComboBox>();
+        m_measurement = measurementRow->addContent<nord::ui::ComboBox>();
         m_measurement->setName("region:measurement");
         m_measurement->onActivated = [this](int index) {
             m_region.setMeasurementSystem(index == 0 ? std::nullopt
@@ -153,7 +153,7 @@ private:
 
         ListRow* temperatureRow = card->addChild<ListRow>(tr("Temperature"));
         temperatureRow->setInteractive(false);
-        m_temperature = temperatureRow->addContent<RowComboBox>();
+        m_temperature = temperatureRow->addContent<nord::ui::ComboBox>();
         m_temperature->setName("region:temperature");
         m_temperature->onActivated = [this](int index) {
             m_region.setTemperatureUnit(index == 0 ? std::nullopt : std::optional(base::TemperatureUnit(index - 1)));
@@ -228,9 +228,9 @@ private:
     ListRow* m_add;
     Label* m_error;
     NavigationItem* m_regionRow;
-    RowComboBox* m_firstDay;
-    RowComboBox* m_measurement;
-    RowComboBox* m_temperature;
+    nord::ui::ComboBox* m_firstDay;
+    nord::ui::ComboBox* m_measurement;
+    nord::ui::ComboBox* m_temperature;
     InfoRow* m_previewDate;
     InfoRow* m_previewShort;
     InfoRow* m_previewNumber;

@@ -10,7 +10,7 @@
 #include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
-#include "widgets/rowcombobox.h"
+#include "ui/combo_box.h"
 #include "widgets/sections.h"
 #include "window/page.h"
 #include "window/pagelist.h"
@@ -52,7 +52,7 @@ public:
         for (const auto& [text, corner] : corners) {
             ListRow* row = m_list->addChild<ListRow>(text);
             row->setInteractive(false);
-            RowComboBox* box = row->addContent<RowComboBox>(actionNames);
+            nord::ui::ComboBox* box = row->addContent<nord::ui::ComboBox>(actionNames);
             const std::string name = corner;
             // Keys held while choosing are the ones the corner will ask for.
             box->onActivated = [this, name](int index) {
@@ -85,14 +85,22 @@ private:
             const std::string action = m_corners.action(corner);
             const auto it = std::find(kActions.begin(), kActions.end(), action);
             const int index = it == kActions.end() ? 0 : int(it - kActions.begin());
-            box->setCurrentIndex(index);
+            std::vector<std::string> actionNames;
+
+            for (const auto& name : kActionNames)
+                actionNames.emplace_back(tr(name));
+
             const int modifiers = m_corners.modifiers(corner);
-            if (modifiers != 0 && index > 0)
-                // TRANSLATORS: the keys a hot corner needs held and its action, such as "Ctrl + Alt – Lock Screen".
-                box->setDisplayText(format(tr("{keys} – {action}"), {{"keys", m_corners.modifierText(modifiers)},
-                                                                    {"action", tr(kActionNames[size_t(index)])}}));
-            else
-                box->setDisplayText(std::nullopt);
+
+            if (modifiers != 0 && index > 0) {
+                actionNames[size_t(index)] = format(
+                    tr("{keys} – {action}"),
+                    {{"keys", m_corners.modifierText(modifiers)},
+                     {"action", tr(kActionNames[size_t(index)])}});
+            }
+
+            box->setItems(std::move(actionNames));
+            box->setCurrentIndex(index);
         }
     }
 
@@ -102,7 +110,7 @@ private:
     Label* m_unavailableLabel;
     Card* m_list;
     Footnote* m_note;
-    std::vector<std::pair<std::string, RowComboBox*>> m_boxes;
+    std::vector<std::pair<std::string, nord::ui::ComboBox*>> m_boxes;
 };
 
 } // namespace

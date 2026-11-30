@@ -7,7 +7,7 @@
 #include "pages/defaultapps/defaultapplications.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
-#include "widgets/rowcombobox.h"
+#include "ui/combo_box.h"
 #include "window/page.h"
 #include "window/pagelist.h"
 
@@ -30,7 +30,7 @@ public:
         for (int kind = 0; kind < DefaultApplications::KindCount; ++kind) {
             ListRow* row = card->addChild<ListRow>(titles[size_t(kind)]);
             row->setInteractive(false);
-            RowComboBox* box = row->addContent<RowComboBox>();
+            nord::ui::ComboBox* box = row->addContent<nord::ui::ComboBox>();
             box->onActivated = [this, kind](int index) {
                 m_applications.setDefault(DefaultApplications::Kind(kind), index);
             };
@@ -46,20 +46,31 @@ private:
         for (int kind = 0; kind < DefaultApplications::KindCount; ++kind) {
             const auto& list = m_applications.applications(DefaultApplications::Kind(kind));
             auto [row, box] = m_rows[size_t(kind)];
-            std::vector<RowComboBox::Item> items;
-            for (const auto& application : list)
-                items.push_back({application.name, application.icon});
+            std::vector<std::string> items;
+            std::vector<std::string> icons;
+
+            for (const auto& application : list) {
+                items.push_back(application.name);
+                icons.push_back(application.icon);
+            }
+
+            if (items.empty())
+                items.emplace_back(tr("None"));
+
             box->setItems(std::move(items));
-            const int index = m_applications.defaultIndex(DefaultApplications::Kind(kind));
-            box->setCurrentIndex(index >= 0 ? index : (list.empty() ? -1 : 0));
-            box->setDisplayText(list.empty() ? std::optional<std::string>(tr("None")) : std::nullopt);
+            box->setItemIcons(std::move(icons));
+
+            const int index = m_applications.defaultIndex(
+                DefaultApplications::Kind(kind));
+
+            box->setCurrentIndex(index >= 0 ? index : 0);
             row->setEnabled(!list.empty());
         }
     }
 
     DefaultApplications m_applications;
     nord::base::Subscription m_subscription;
-    std::array<std::pair<ListRow*, RowComboBox*>, DefaultApplications::KindCount> m_rows;
+    std::array<std::pair<ListRow*, nord::ui::ComboBox*>, DefaultApplications::KindCount> m_rows;
 };
 
 } // namespace

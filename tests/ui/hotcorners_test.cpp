@@ -9,6 +9,6 @@
 TEST(HotCornersPage, ExplainsWhenTheCompositorIsMissing)
 {
     PageFixture page("hotcorners");
-    EXPECT_EQ(page.count("settings::RowComboBox"), 0);
+    EXPECT_EQ(page.count("nord::ui::ComboBox"), 0);
     EXPECT_EQ(page.count("settings::Footnote"), 0);
 }

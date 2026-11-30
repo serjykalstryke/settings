@@ -24,7 +24,7 @@
 #include "ui/test_input.h"
 #include "ui/window.h"
 #include "widgets/listrow.h"
-#include "widgets/rowcombobox.h"
+#include "ui/combo_box.h"
 #include "window/page.h"
 #include "window/settingswindow.h"
 
@@ -304,7 +304,7 @@ struct DisplayPageTest : testing::Test
     }
 
     View* view(const std::string& name) { return findView(settingsWindow->currentPage(), name); }
-    RowComboBox* combo(const std::string& name) { return dynamic_cast<RowComboBox*>(view(name)); }
+    nord::ui::ComboBox* combo(const std::string& name) { return dynamic_cast<nord::ui::ComboBox*>(view(name)); }
 
     std::unique_ptr<FakeServices> services;
     std::unique_ptr<SettingsWindow> settingsWindow;
@@ -319,7 +319,7 @@ TEST_F(DisplayPageTest, NamesTheOnlyScreen)
     EXPECT_FALSE(isShown(view("display:arrangement")));
     EXPECT_FALSE(isShown(view("display:error")));
     EXPECT_EQ(combo("display:resolution")->currentText(), "2160 × 1440 (Recommended)");
-    EXPECT_EQ(combo("display:resolution")->count(), 3);
+    EXPECT_EQ(combo("display:resolution")->items().size(), 3);
     EXPECT_EQ(combo("display:refresh")->currentText(), "60.00 Hz");
     EXPECT_EQ(combo("display:scale")->currentText(), "150% (Recommended)");
     EXPECT_EQ(combo("display:rotation")->currentText(), "Normal");
@@ -328,7 +328,7 @@ TEST_F(DisplayPageTest, NamesTheOnlyScreen)
 
 TEST_F(DisplayPageTest, ScaleAppliesAtOnce)
 {
-    RowComboBox* scale = combo("display:scale");
+    nord::ui::ComboBox* scale = combo("display:scale");
     ASSERT_TRUE(scale && scale->onActivated);
     // 125%.
     scale->onActivated(1);
@@ -341,7 +341,7 @@ TEST_F(DisplayPageTest, ScaleAppliesAtOnce)
 TEST_F(DisplayPageTest, ResolutionWaitsForConfirmation)
 {
     const size_t windows = Application::instance()->windows().size();
-    RowComboBox* resolution = combo("display:resolution");
+    nord::ui::ComboBox* resolution = combo("display:resolution");
     ASSERT_TRUE(resolution && resolution->onActivated);
     resolution->onActivated(1);
     ASSERT_TRUE(waitFor([this] { return services->requests().size() == 1; }));
@@ -363,7 +363,7 @@ TEST_F(DisplayPageTest, NightLightScheduleRows)
     ASSERT_TRUE(waitFor([this] { return isShown(view("display:nightlight")); }));
     EXPECT_FALSE(isShown(view("display:sunset")));
     EXPECT_FALSE(isShown(view("display:from")));
-    RowComboBox* schedule = combo("display:schedule");
+    nord::ui::ComboBox* schedule = combo("display:schedule");
     ASSERT_TRUE(schedule && schedule->onActivated);
     schedule->onActivated(1);
     ASSERT_TRUE(waitFor([this] { return services->schedule() == 1 && isShown(view("display:sunset")); }));

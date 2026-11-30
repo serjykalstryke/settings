@@ -16,8 +16,6 @@ enum class SettingsColor : uint16_t {
     SidebarItemCurrent,
 
     RowHighlight,
-    RowComboBoxHovered,
-    RowComboBoxOpen,
     KeyCap,
     PreferredLanguageTag,
     WallpaperPlaceholder,

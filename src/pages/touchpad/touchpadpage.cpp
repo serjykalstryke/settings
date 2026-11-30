@@ -9,7 +9,7 @@
 #include "ui/slider.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
-#include "widgets/rowcombobox.h"
+#include "ui/combo_box.h"
 #include "widgets/sliderrow.h"
 #include "window/page.h"
 #include "window/pagelist.h"
@@ -56,7 +56,7 @@ public:
         m_secondaryClick = m_gestureCard->addChild<ListRow>(tr("Secondary click"));
         m_secondaryClick->setName("touchpad:secondaryClick");
         m_secondaryClick->setInteractive(false);
-        m_secondaryClickMethod = m_secondaryClick->addContent<RowComboBox>(
+        m_secondaryClickMethod = m_secondaryClick->addContent<nord::ui::ComboBox>(
                 std::vector<std::string>{tr("Two-finger press"), tr("Bottom-right corner press")});
         m_secondaryClickMethod->onActivated = [this](int index) { m_touchpad.setTwoFingerSecondaryClick(index == 0); };
         m_naturalScroll = m_gestureCard->addChild<SwitchRow>(tr("Natural scrolling"));
@@ -116,7 +116,7 @@ private:
     SwitchRow* m_tapToClick;
     SwitchRow* m_tapDragging;
     ListRow* m_secondaryClick;
-    RowComboBox* m_secondaryClickMethod;
+    nord::ui::ComboBox* m_secondaryClickMethod;
     SwitchRow* m_naturalScroll;
     SliderRow* m_pointerSpeed;
     SliderRow* m_scrollSpeed;

@@ -8,7 +8,7 @@
 #include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
-#include "widgets/rowcombobox.h"
+#include "ui/combo_box.h"
 #include "widgets/sections.h"
 #include "window/page.h"
 #include "window/pagelist.h"
@@ -67,7 +67,7 @@ private:
             row->setInteractive(false);
             row->setLeading<ThemeIcon>(application.icon.empty() ? "application-x-executable" : application.icon, 24);
             // Indexes follow Notifications::ApplicationMode.
-            RowComboBox* mode = row->addContent<RowComboBox>(
+            nord::ui::ComboBox* mode = row->addContent<nord::ui::ComboBox>(
                     std::vector<std::string>{tr("Banners"), tr("Notification Center only"), tr("Off")});
             mode->setCurrentIndex(application.mode);
             const std::string key = application.key;

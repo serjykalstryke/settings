@@ -27,7 +27,7 @@
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
-#include "widgets/rowcombobox.h"
+#include "ui/combo_box.h"
 #include "widgets/sections.h"
 #include "widgets/sliderrow.h"
 #include "window/page.h"
@@ -143,7 +143,7 @@ private:
 };
 
 // The half-hour steps of a day; a time set some other way shows as the nearest.
-class TimeComboBox : public RowComboBox
+class TimeComboBox : public nord::ui::ComboBox
 {
 public:
     TimeComboBox()
@@ -238,19 +238,22 @@ private:
 
         m_resolutionRow = card->addChild<ListRow>(tr("Resolution"));
         m_resolutionRow->setInteractive(false);
-        m_resolution = m_resolutionRow->addContent<RowComboBox>();
+        m_resolution = m_resolutionRow->addContent<nord::ui::ComboBox>();
         m_resolution->setName("display:resolution");
-        m_resolution->onActivated = [this](int index) { outputs().setResolutionIndex(currentRow(), index); };
+        m_resolution->onActivated = [this](int index) {
+            if (index >= 0 && index < int(outputs().resolutions(currentRow()).size()))
+                outputs().setResolutionIndex(currentRow(), index);
+        };
 
         ListRow* refreshRow = card->addChild<ListRow>(tr("Refresh rate"));
         refreshRow->setInteractive(false);
-        m_refreshRate = refreshRow->addContent<RowComboBox>();
+        m_refreshRate = refreshRow->addContent<nord::ui::ComboBox>();
         m_refreshRate->setName("display:refresh");
         m_refreshRate->onActivated = [this](int index) { outputs().setRefreshRateIndex(currentRow(), index); };
 
         ListRow* scaleRow = card->addChild<ListRow>(tr("Scale"));
         scaleRow->setInteractive(false);
-        m_scale = scaleRow->addContent<RowComboBox>();
+        m_scale = scaleRow->addContent<nord::ui::ComboBox>();
         m_scale->setName("display:scale");
         m_scale->onActivated = [this](int index) {
             const std::vector<double> scales = outputs().supportedScales();
@@ -261,7 +264,7 @@ private:
         ListRow* rotationRow = card->addChild<ListRow>(tr("Rotation"));
         rotationRow->setInteractive(false);
         // Paired with the labels as the old rotation pictures were.
-        m_rotation = rotationRow->addContent<RowComboBox>(
+        m_rotation = rotationRow->addContent<nord::ui::ComboBox>(
             std::vector<std::string>{trc("rotation", "Normal"), "90°", "180°", "270°"});
         m_rotation->setName("display:rotation");
         m_rotation->onActivated = [this](int index) {
@@ -291,8 +294,11 @@ private:
         };
         m_modeRow = m_arrangement->addChild<ListRow>(tr("Mode"));
         m_modeRow->setInteractive(false);
-        m_mode = m_modeRow->addContent<RowComboBox>();
-        m_mode->onActivated = [this](int index) { outputs().setReplicationSourceIndex(currentRow(), index); };
+        m_mode = m_modeRow->addContent<nord::ui::ComboBox>();
+        m_mode->onActivated = [this](int index) {
+            if (index >= 0 && index < int(outputs().replicationSources(currentRow()).size()))
+                outputs().setReplicationSourceIndex(currentRow(), index);
+        };
 
         HalfRow* positionRow = m_arrangement->addChild<HalfRow>(tr("Position"));
         positionRow->setInteractive(false);
@@ -339,7 +345,7 @@ private:
 
         ListRow* scheduleRow = m_nightCard->addChild<ListRow>(tr("Schedule"));
         scheduleRow->setInteractive(false);
-        m_schedule = scheduleRow->addContent<RowComboBox>(
+        m_schedule = scheduleRow->addContent<nord::ui::ComboBox>(
             std::vector<std::string>{tr("Never"), tr("Sunset to sunrise"), tr("Custom")});
         m_schedule->setName("display:schedule");
         m_schedule->onActivated = [this](int index) { m_nightLight.setSchedule(index); };
@@ -391,12 +397,8 @@ private:
                 resolutionItems.push_back(i == model.recommendedResolutionIndex(row) ? recommended(resolutions[i])
                                                                                      : resolutions[i]);
             }
-            setItems(m_resolution, resolutionItems);
-            m_resolution->setCurrentIndex(model.resolutionIndex(row));
-            const int resolution = m_resolution->currentIndex();
-            m_resolution->setDisplayText(resolution >= 0 && resolution < int(resolutions.size())
-                                             ? resolutions[resolution]
-                                             : std::string());
+            setSelection(m_resolution, resolutionItems,
+                         model.resolutionIndex(row));
 
             setItems(m_refreshRate, model.refreshRates(row));
             m_refreshRate->setCurrentIndex(std::max(0, model.refreshRateIndex(row)));
@@ -413,7 +415,6 @@ private:
             }
             setItems(m_scale, scaleItems);
             m_scale->setCurrentIndex(nearest);
-            m_scale->setDisplayText(percent(scales[nearest]));
 
             static const int rotations[] = {OutputModel::None, OutputModel::Left, OutputModel::Inverted,
                                             OutputModel::Right};
@@ -425,8 +426,8 @@ private:
             m_primary->setChecked(model.isPrimary(row));
             m_primary->control()->setEnabled(model.isEnabled(row) && !model.isPrimary(row));
             m_modeRow->setVisible((model.capabilities(row) & 4) != 0);
-            setItems(m_mode, model.replicationSources(row));
-            m_mode->setCurrentIndex(model.replicationSourceIndex(row));
+            setSelection(m_mode, model.replicationSources(row),
+                         model.replicationSourceIndex(row));
             // Typing keeps its text until it is applied; a position changed elsewhere still shows.
             if (!m_positionX->hasFocus())
                 m_positionX->setText(std::to_string(model.position(row).x));
@@ -450,8 +451,20 @@ private:
             m_brightnessSlider->slider()->setValue(m_brightness.value());
     }
 
+    void setSelection(nord::ui::ComboBox* box,
+                      std::vector<std::string> items, int index)
+    {
+        if (!items.empty() && (index < 0 || index >= int(items.size()))) {
+            index = int(items.size());
+            items.emplace_back(tr("Unknown"));
+        }
+
+        setItems(box, items);
+        box->setCurrentIndex(index);
+    }
+
     // Only when they change, so an open menu stays as it is.
-    void setItems(RowComboBox* box, const std::vector<std::string>& items)
+    void setItems(nord::ui::ComboBox* box, const std::vector<std::string>& items)
     {
         std::vector<std::string>& shown = m_items[box];
         if (shown == items)
@@ -517,15 +530,15 @@ private:
     HalfRow* m_brightnessRow;
     RowSlider* m_brightnessSlider;
     ListRow* m_resolutionRow;
-    RowComboBox* m_resolution;
-    RowComboBox* m_refreshRate;
-    RowComboBox* m_scale;
-    RowComboBox* m_rotation;
+    nord::ui::ComboBox* m_resolution;
+    nord::ui::ComboBox* m_refreshRate;
+    nord::ui::ComboBox* m_scale;
+    nord::ui::ComboBox* m_rotation;
     Card* m_arrangement;
     SwitchRow* m_enabled;
     SwitchRow* m_primary;
     ListRow* m_modeRow;
-    RowComboBox* m_mode;
+    nord::ui::ComboBox* m_mode;
     NumberField* m_positionX;
     NumberField* m_positionY;
     Card* m_errorCard;
@@ -533,7 +546,7 @@ private:
     Card* m_nightCard;
     SwitchRow* m_nightSwitch;
     SliderRow* m_temperature;
-    RowComboBox* m_schedule;
+    nord::ui::ComboBox* m_schedule;
     ListRow* m_sunsetRow;
     Label* m_sunset;
     ListRow* m_sunriseRow;
@@ -543,7 +556,7 @@ private:
     ListRow* m_toRow;
     TimeComboBox* m_to;
     std::unique_ptr<ConfirmDialog> m_confirmation;
-    std::map<RowComboBox*, std::vector<std::string>> m_items;
+    std::map<nord::ui::ComboBox*, std::vector<std::string>> m_items;
     std::vector<base::Subscription> m_subscriptions;
 };
 

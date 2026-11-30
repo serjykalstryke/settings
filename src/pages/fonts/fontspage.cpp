@@ -14,7 +14,7 @@
 #include "pages/fonts/fontlist.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
-#include "widgets/rowcombobox.h"
+#include "ui/combo_box.h"
 #include "window/page.h"
 #include "window/pagelist.h"
 
@@ -62,9 +62,9 @@ public:
         m_hinting = hint == kHintStyles.end() ? 0 : int(hint - kHintStyles.begin());
 
         Card* card = content()->addChild<Card>(Card::Style::List);
-        m_general = addRow(card, tr("General font"))->addContent<RowComboBox>();
+        m_general = addRow(card, tr("General font"))->addContent<nord::ui::ComboBox>();
         m_general->onActivated = [this](int) { m_appearance.setFontFamily(m_general->currentText()); };
-        m_fixed = addRow(card, tr("Fixed font"))->addContent<RowComboBox>();
+        m_fixed = addRow(card, tr("Fixed font"))->addContent<nord::ui::ComboBox>();
         m_general->setFontPreview(true);
         m_fixed->setFontPreview(true);
         m_fixed->onActivated = [this](int) { m_appearance.setFixedFontFamily(m_fixed->currentText()); };
@@ -73,10 +73,13 @@ public:
         for (const int size : kSizes)
             sizes.push_back(size == kDefaultSize ? format(tr("{size} (Default)"), {{"size", pointSizeText(size)}})
                                                   : pointSizeText(size));
-        m_size = addRow(card, tr("Font size"))->addContent<RowComboBox>(sizes);
-        m_size->onActivated = [this](int index) { m_appearance.setFontPointSize(kSizes[size_t(index)]); };
+        m_size = addRow(card, tr("Font size"))->addContent<nord::ui::ComboBox>(sizes);
+        m_size->onActivated = [this](int index) {
+            if (index >= 0 && index < int(kSizes.size()))
+                m_appearance.setFontPointSize(kSizes[size_t(index)]);
+        };
 
-        RowComboBox* hinting = addRow(card, tr("Hinting"))->addContent<RowComboBox>(
+        nord::ui::ComboBox* hinting = addRow(card, tr("Hinting"))->addContent<nord::ui::ComboBox>(
                 std::vector<std::string>{tr("None"), tr("Slight"), tr("Medium"), tr("Full")});
         hinting->setCurrentIndex(m_hinting);
         hinting->onActivated = [this](int index) {
@@ -127,11 +130,23 @@ private:
             m_general->setCurrentIndex(index);
         if (const int index = indexOf(m_fonts.fixed, m_appearance.fixedFontFamily()); index >= 0)
             m_fixed->setCurrentIndex(index);
-        // The menu marks the default; the box shows only the size.
         const double size = m_appearance.fontPointSize();
+
+        std::vector<std::string> sizes;
+        for (const int option : kSizes)
+            sizes.push_back(option == kDefaultSize
+                ? format(tr("{size} (Default)"), {{"size", pointSizeText(option)}})
+                : pointSizeText(option));
+
         const auto it = std::find(kSizes.begin(), kSizes.end(), size);
-        m_size->setCurrentIndex(it == kSizes.end() ? -1 : int(it - kSizes.begin()));
-        m_size->setDisplayText(pointSizeText(size));
+        int index = int(it - kSizes.begin());
+
+        // Preserve a custom size configured outside Settings.
+        if (it == kSizes.end())
+            sizes.push_back(pointSizeText(size));
+
+        m_size->setItems(std::move(sizes));
+        m_size->setCurrentIndex(index);
     }
 
     void save() { m_appearance.setFontRendering(m_antiAliasing, kHintStyles[size_t(m_hinting)]); }
@@ -140,9 +155,9 @@ private:
     nord::base::Subscription m_subscription;
     nord::base::Job m_scan;
     FontList m_fonts;
-    RowComboBox* m_general;
-    RowComboBox* m_fixed;
-    RowComboBox* m_size;
+    nord::ui::ComboBox* m_general;
+    nord::ui::ComboBox* m_fixed;
+    nord::ui::ComboBox* m_size;
     bool m_antiAliasing = true;
     int m_hinting = 3;
 };

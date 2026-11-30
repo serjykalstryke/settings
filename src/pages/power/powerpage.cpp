@@ -18,7 +18,7 @@
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
-#include "widgets/rowcombobox.h"
+#include "ui/combo_box.h"
 #include "widgets/sections.h"
 #include "window/options.h"
 #include "window/page.h"
@@ -95,14 +95,14 @@ public:
         m_batteryRow = idle->addChild<ListRow>(tr("Turn off display when inactive on battery"));
         m_batteryRow->setName("power:batteryscreenoff");
         m_batteryRow->setInteractive(false);
-        RowComboBox* batteryScreenOff = m_batteryRow->addContent<RowComboBox>(timeoutNames());
+        nord::ui::ComboBox* batteryScreenOff = m_batteryRow->addContent<nord::ui::ComboBox>(timeoutNames());
         batteryScreenOff->setCurrentIndex(timeoutToIndex(m_settings.batteryScreenOff()));
         batteryScreenOff->onActivated = [this](int index) { m_settings.setBatteryScreenOff(kTimeouts[index]); };
 
         m_acRow = idle->addChild<ListRow>();
         m_acRow->setName("power:acscreenoff");
         m_acRow->setInteractive(false);
-        RowComboBox* acScreenOff = m_acRow->addContent<RowComboBox>(timeoutNames());
+        nord::ui::ComboBox* acScreenOff = m_acRow->addContent<nord::ui::ComboBox>(timeoutNames());
         acScreenOff->setCurrentIndex(timeoutToIndex(m_settings.acScreenOff()));
         acScreenOff->onActivated = [this](int index) { m_settings.setACScreenOff(kTimeouts[index]); };
 
