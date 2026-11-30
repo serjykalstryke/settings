@@ -18,7 +18,6 @@ enum class SettingsColor : uint16_t {
     RowHighlight,
     RowComboBoxHovered,
     RowComboBoxOpen,
-    StandardButtonBackground,
     KeyCap,
     PreferredLanguageTag,
     WallpaperPlaceholder,
