@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <memory>
 
 #include "base/i18n.h"
 #include "ui/color_provider.h"
@@ -12,7 +13,7 @@
 #include "ui/label.h"
 #include "ui/painter.h"
 #include "ui/frosted_surface.h"
-#include "ui/softglass_material.h"
+#include "ui/sidebar.h"
 #include "ui/scroll_view.h"
 #include "ui/theme.h"
 #include "ui/window.h"
@@ -32,112 +33,12 @@ namespace settings {
 static constexpr double kSearchHeight = 28;
 static constexpr double kTitlePointSize = 12;
 static constexpr double kItemPointSize = 8;
-static constexpr double kIconTile = 24;
 
 static bool windowActive(const View* view)
 {
     const Window* window = view->window();
     return !window || window->isActive();
 }
-
-// One entry: its tile and title, with the press and current backgrounds.
-class SidebarItem : public View
-{
-public:
-    explicit SidebarItem(const PageInfo& page)
-        : m_page(page)
-    {
-        m_icon = addChild<RowIcon>(page.icon, page.iconColor);
-        m_title = addChild<Label>(tr(page.title.c_str()));
-        m_title->setFontSize(metrics::points(kItemPointSize));
-        m_title->setVerticallyCentered(true);
-    }
-
-    const PageInfo& page() const { return m_page; }
-
-    void setCurrent(bool current)
-    {
-        if (current == m_current)
-            return;
-        m_current = current;
-        requestPaint();
-    }
-
-    bool acceptsPointer() const override { return true; }
-
-    std::function<void()> onClicked;
-
-protected:
-    void layout() override
-    {
-        const Theme& theme = Theme::current();
-        const double height = geometry().height;
-        m_icon->setGeometry({metrics::sidebarItemPadding, (height - kIconTile) / 2, kIconTile, kIconTile});
-        const double x = metrics::sidebarItemPadding + kIconTile + metrics::s;
-        m_title->setGeometry({x, 0, std::max(0.0, geometry().width - x), height});
-        // 8pt text reads lighter than its colour, so the inactive grey leans
-        // towards the text colour.
-        const Color text = theme.text;
-        const Color grey = theme.disabledText;
-        const double weight = 0.35 * text.a / 255.0;
-        const auto tint = [weight](uint8_t from, uint8_t to) {
-            return uint8_t(std::lround(from + (to - from) * weight));
-        };
-        m_title->setColor(windowActive(this) ? text
-                                             : Color{tint(grey.r, text.r), tint(grey.g, text.g),
-                                                     tint(grey.b, text.b), grey.a});
-    }
-
-    void paint(Painter& painter) override
-    {
-        const Theme& theme = Theme::current();
-        if (theme.palette) {
-            if (m_pressed || m_current) {
-                paintSoftGlassMaterial(
-                    painter, localRect(), theme.mediumRadius,
-                    m_pressed ? SoftGlassMaterial::Pressed
-                              : SoftGlassMaterial::NavEngaged,
-                    theme, SoftGlassProfile::Compact);
-            }
-            return;
-        }
-
-        // The current entry carries the list's highlight under its own fill,
-        // as the Qt version's list did.
-        if (m_current)
-            painter.drawRoundedRect(localRect(), {theme.mediumRadius, 0, themeCorners()}, theme.text.withAlpha(0.05));
-        if (m_pressed || m_current) {
-            painter.drawSmoothRectangle(
-                localRect(), theme.mediumRadius,
-                m_pressed ? color(ColorId::ItemPressed) : color(SettingsColor::SidebarItemCurrent));
-        }
-    }
-
-    void pointerPress(const PointerEvent& event) override
-    {
-        if (event.button != MouseButton::Left)
-            return;
-        m_pressed = true;
-        requestPaint();
-    }
-
-    void pointerRelease(const PointerEvent& event) override
-    {
-        if (!m_pressed)
-            return;
-        m_pressed = false;
-        requestPaint();
-        if (localRect().contains(event.position) && onClicked)
-            onClicked();
-    }
-
-private:
-    const PageInfo& m_page;
-    RowIcon* m_icon;
-    Label* m_title;
-    bool m_current = false;
-    bool m_pressed = false;
-};
 
 // A category's name above its entries.
 class SidebarSection : public View
@@ -197,9 +98,13 @@ public:
                 category = entry.rootPage->category;
                 addChild<SidebarSection>(tr(category.c_str()));
             }
-            SidebarItem* item = addChild<SidebarItem>(*entry.page);
+            auto* item = addChild<nord::ui::NavigationItem>(
+                tr(entry.page->title.c_str()));
+
+            item->setLeadingView(std::make_unique<RowIcon>(
+                entry.page->icon, entry.page->iconColor));
             item->setName(m_namePrefix + entry.page->id);
-            item->onClicked = [this, i] {
+            item->onActivated = [this, i] {
                 if (onClicked)
                     onClicked(int(i));
             };
@@ -227,7 +132,7 @@ public:
     {
         m_current = index;
         for (size_t i = 0; i < m_items.size(); ++i)
-            m_items[i]->setCurrent(int(i) == index);
+            m_items[i]->setSelected(int(i) == index);
     }
     int currentIndex() const { return m_current; }
 
@@ -276,7 +181,7 @@ private:
     std::string m_namePrefix;
     ScrollView* m_revealIn = nullptr;
     std::vector<Entry> m_entries;
-    std::vector<SidebarItem*> m_items;
+    std::vector<nord::ui::NavigationItem*> m_items;
     int m_current = -1;
 };
 
