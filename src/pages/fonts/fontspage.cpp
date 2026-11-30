@@ -10,16 +10,17 @@
 #include "base/paths.h"
 #include "base/settings.h"
 #include "base/thread_pool.h"
-#include "cutefish/appearance/appearance.h"
 #include "pages/fonts/fontlist.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "ui/combo_box.h"
+#include "ui/application.h"
+#include "ui/label.h"
+#include "ui/nord_appearance.h"
 #include "window/page.h"
 #include "window/pagelist.h"
 
 using namespace nord::ui;
-using nord::appearance::Appearance;
 using nord::i18n::format;
 using nord::i18n::tr;
 
@@ -29,10 +30,8 @@ namespace {
 
 // ThemeManager's fallback size in cutefish-core.
 constexpr int kDefaultSize = 9;
-constexpr std::array<int, 11> kSizes = {8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20};
-// Indexes are the hinting levels, as fontconfig names them.
-constexpr std::array<const char*, 4> kHintStyles = {"hintnone", "hintslight", "hintmedium", "hintfull"};
-
+constexpr int kMinimumSize = 7;
+constexpr int kMaximumSize = 40;
 // The session's language as fontconfig names it, such as "en-US".
 std::string languageTag()
 {
@@ -55,55 +54,99 @@ public:
     explicit FontsPage(SettingsWindow& window)
         : Page(window, tr("Fonts"))
     {
-        const nord::base::Settings services(nord::base::paths::cutefishConfig("services"));
-        m_antiAliasing = services.boolValue("Appearance/FontAntialias", true);
-        const std::string hintStyle = services.stringValue("Appearance/FontHintStyle", "hintfull");
-        const auto hint = std::find(kHintStyles.begin(), kHintStyles.end(), hintStyle);
-        m_hinting = hint == kHintStyles.end() ? 0 : int(hint - kHintStyles.begin());
-
         Card* card = content()->addChild<Card>(Card::Style::List);
         m_general = addRow(card, tr("General font"))->addContent<nord::ui::ComboBox>();
-        m_general->onActivated = [this](int) { m_appearance.setFontFamily(m_general->currentText()); };
+        m_general->onActivated = [this](int index) {
+            if (index < 0)
+                return;
+
+            applyAppearanceChange(
+                saveNordAppearanceFontFamily(
+                    index == 0 ? std::string{} :
+                    m_general->currentText()));
+        };
         m_fixed = addRow(card, tr("Fixed font"))->addContent<nord::ui::ComboBox>();
         m_general->setFontPreview(true);
         m_fixed->setFontPreview(true);
-        m_fixed->onActivated = [this](int) { m_appearance.setFixedFontFamily(m_fixed->currentText()); };
-
-        std::vector<std::string> sizes;
-        for (const int size : kSizes)
-            sizes.push_back(size == kDefaultSize ? format(tr("{size} (Default)"), {{"size", pointSizeText(size)}})
-                                                  : pointSizeText(size));
-        m_size = addRow(card, tr("Font size"))->addContent<nord::ui::ComboBox>(sizes);
-        m_size->onActivated = [this](int index) {
-            if (index >= 0 && index < int(kSizes.size()))
-                m_appearance.setFontPointSize(kSizes[size_t(index)]);
-        };
-
-        nord::ui::ComboBox* hinting = addRow(card, tr("Hinting"))->addContent<nord::ui::ComboBox>(
-                std::vector<std::string>{tr("None"), tr("Slight"), tr("Medium"), tr("Full")});
-        hinting->setCurrentIndex(m_hinting);
-        hinting->onActivated = [this](int index) {
-            if (index == m_hinting)
+        m_fixed->onActivated = [this](int index) {
+            if (index < 0)
                 return;
-            m_hinting = index;
-            save();
+
+            applyAppearanceChange(
+                saveNordAppearanceFixedFontFamily(
+                    index == 0 ? std::string{} :
+                    m_fixed->currentText()));
         };
 
-        SwitchRow* antiAliasing = card->addChild<SwitchRow>(tr("Anti-Aliasing"));
-        antiAliasing->setSeparatorVisible(false);
-        antiAliasing->setChecked(m_antiAliasing);
-        antiAliasing->onToggled = [this](bool checked) {
-            m_antiAliasing = checked;
-            save();
+        m_size = addRow(card, tr("Font size"))
+            ->addContent<ComboBox>();
+
+        m_size->onActivated = [this](int index) {
+            const int size = index + kMinimumSize;
+
+            if (index >= 0 && size <= kMaximumSize)
+                applyAppearanceChange(
+                    saveNordAppearanceFontPointSize(size));
         };
 
-        m_subscription = m_appearance.changed.connect([this] { update(); });
+        m_hinting = addRow(card, tr("Hinting"))
+            ->addContent<ComboBox>(
+                std::vector<std::string>{
+                    tr("System default"),
+                    tr("None"),
+                    tr("Slight"),
+                    tr("Medium"),
+                    tr("Full")
+                });
+
+        m_hinting->onActivated = [this](int index) {
+            if (index < 0 || index > 4)
+                return;
+
+            std::optional<FontHinting> preference;
+
+            if (index > 0)
+                preference = static_cast<FontHinting>(index - 1);
+
+            applyAppearanceChange(
+                saveNordAppearanceHinting(preference));
+        };
+
+        m_antialias = addRow(card, tr("Anti-Aliasing"))
+            ->addContent<ComboBox>(
+                std::vector<std::string>{
+                    tr("System default"),
+                    tr("Enabled"),
+                    tr("Disabled")
+                });
+
+        m_antialias->onActivated = [this](int index) {
+            if (index < 0 || index > 2)
+                return;
+
+            std::optional<bool> preference;
+
+            if (index > 0)
+                preference = index == 1;
+
+            applyAppearanceChange(
+                saveNordAppearanceAntialias(preference));
+        };
+
+        m_error = content()->addChild<Label>();
+        m_error->setVisible(false);
+
+        m_subscription =
+            Theme::changed().connect([this] { update(); });
+
+        // Wait for Toolkit's bundled font registration
+        // before enumerating the available font families.
+        if (auto* application = Application::instance())
+            (void)application->text();
         update();
         m_scan = nord::base::runInThread([language = languageTag()] { return FontList::scan(language); },
                                              [this](FontList fonts) {
                                                  m_fonts = std::move(fonts);
-                                                 m_general->setItems(m_fonts.general);
-                                                 m_fixed->setItems(m_fonts.fixed);
                                                  update();
                                              });
     }
@@ -123,43 +166,122 @@ private:
         return it == names.end() ? -1 : int(it - names.begin());
     }
 
-    void update()
+    void applyAppearanceChange(bool saved)
     {
-        // A family missing from the list leaves the box on the first one.
-        if (const int index = indexOf(m_fonts.general, m_appearance.fontFamily()); index >= 0)
-            m_general->setCurrentIndex(index);
-        if (const int index = indexOf(m_fonts.fixed, m_appearance.fixedFontFamily()); index >= 0)
-            m_fixed->setCurrentIndex(index);
-        const double size = m_appearance.fontPointSize();
+        if (saved) {
+            m_error->setVisible(false);
+            Theme::setCurrent(loadNordAppearance());
+        } else {
+            m_error->setText(
+                tr("Unable to save font preferences."));
+            m_error->setVisible(true);
+        }
 
-        std::vector<std::string> sizes;
-        for (const int option : kSizes)
-            sizes.push_back(option == kDefaultSize
-                ? format(tr("{size} (Default)"), {{"size", pointSizeText(option)}})
-                : pointSizeText(option));
-
-        const auto it = std::find(kSizes.begin(), kSizes.end(), size);
-        int index = int(it - kSizes.begin());
-
-        // Preserve a custom size configured outside Settings.
-        if (it == kSizes.end())
-            sizes.push_back(pointSizeText(size));
-
-        m_size->setItems(std::move(sizes));
-        m_size->setCurrentIndex(index);
+        update();
     }
 
-    void save() { m_appearance.setFontRendering(m_antiAliasing, kHintStyles[size_t(m_hinting)]); }
+    void updateFamily(
+        ComboBox* box,
+        const std::vector<std::string>& available,
+        const std::string& configured,
+        const std::string& defaultLabel)
+    {
+        auto names = available;
 
-    Appearance m_appearance;
+        // Retain a configured family even when the scan
+        // has not finished or the font is unavailable.
+        if (!configured.empty() &&
+            indexOf(names, configured) < 0)
+            names.push_back(configured);
+
+        names.insert(names.begin(), defaultLabel);
+
+        const int index = configured.empty()
+            ? 0 : indexOf(names, configured);
+
+        if (box->items() != names)
+            box->setItems(std::move(names));
+
+        box->setCurrentIndex(index);
+    }
+
+    void update()
+    {
+        const Theme& theme = Theme::baseTheme();
+
+        const nord::base::Settings preferences(
+            nordAppearancePath());
+
+        const auto defaults = makeBuiltinTheme(
+            builtinThemeId(theme), theme.darkMode);
+
+        const std::string defaultFamily =
+            defaults.fontFamily.empty()
+                ? tr("System default")
+                : format(tr("Theme default ({family})"),
+                         {{"family", defaults.fontFamily}});
+
+        updateFamily(
+            m_general,
+            m_fonts.general,
+            preferences.stringValue("FontFamily"),
+            defaultFamily);
+
+        updateFamily(
+            m_fixed,
+            m_fonts.fixed,
+            preferences.stringValue("FixedFontFamily"),
+            tr("System default"));
+
+        std::vector<std::string> sizes;
+        int index = -1;
+
+        for (int option = kMinimumSize;
+             option <= kMaximumSize; ++option) {
+
+            if (option == theme.fontPointSize)
+                index = int(sizes.size());
+
+            sizes.push_back(option == kDefaultSize
+                ? format(tr("{size} (Default)"),
+                    {{"size", pointSizeText(option)}})
+                : pointSizeText(option));
+        }
+
+        // Retain fractional sizes configured externally.
+        if (index < 0) {
+            index = int(sizes.size());
+            sizes.push_back(
+                pointSizeText(theme.fontPointSize));
+        }
+
+        if (m_size->items() != sizes)
+            m_size->setItems(std::move(sizes));
+
+        m_size->setCurrentIndex(index);
+
+        m_hinting->setCurrentIndex(
+            theme.fontHinting
+                ? int(*theme.fontHinting) + 1
+                : 0);
+
+        m_antialias->setCurrentIndex(
+            !theme.fontAntialias.has_value()
+                ? 0
+                : *theme.fontAntialias ? 1 : 2);
+    }
+
+
+
     nord::base::Subscription m_subscription;
     nord::base::Job m_scan;
     FontList m_fonts;
     nord::ui::ComboBox* m_general;
     nord::ui::ComboBox* m_fixed;
     nord::ui::ComboBox* m_size;
-    bool m_antiAliasing = true;
-    int m_hinting = 3;
+    ComboBox* m_hinting;
+    ComboBox* m_antialias;
+    Label* m_error = nullptr;
 };
 
 } // namespace
