@@ -11,6 +11,8 @@
 #include "ui/keys.h"
 #include "ui/label.h"
 #include "ui/painter.h"
+#include "ui/frosted_surface.h"
+#include "ui/softglass_material.h"
 #include "ui/scroll_view.h"
 #include "ui/theme.h"
 #include "ui/window.h"
@@ -89,6 +91,17 @@ protected:
     void paint(Painter& painter) override
     {
         const Theme& theme = Theme::current();
+        if (theme.palette) {
+            if (m_pressed || m_current) {
+                paintSoftGlassMaterial(
+                    painter, localRect(), theme.mediumRadius,
+                    m_pressed ? SoftGlassMaterial::Pressed
+                              : SoftGlassMaterial::NavEngaged,
+                    theme, SoftGlassProfile::Compact);
+            }
+            return;
+        }
+
         // The current entry carries the list's highlight under its own fill,
         // as the Qt version's list did.
         if (m_current)
@@ -575,7 +588,16 @@ void Sidebar::layout()
 
 void Sidebar::paint(Painter& painter)
 {
-    painter.fillRect(localRect(), color(SettingsColor::SidebarBackground));
+    const Theme& theme = Theme::current();
+
+    if (theme.palette) {
+        paintFrostedSurface(
+            painter, localRect(), 0.0,
+            FrostedRole::Navigation, 1.0, false, theme);
+    } else {
+        painter.fillRect(
+            localRect(), color(SettingsColor::SidebarBackground));
+    }
 }
 
 } // namespace settings

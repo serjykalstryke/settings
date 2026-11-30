@@ -4,6 +4,7 @@
 #include "widgets/card.h"
 
 #include "ui/painter.h"
+#include "ui/frosted_surface.h"
 #include "ui/theme.h"
 #include "widgets/metrics.h"
 
@@ -26,7 +27,15 @@ Card::Card(Style style)
 void Card::paint(Painter& painter)
 {
     const Theme& theme = Theme::current();
-    painter.drawRoundedRect(localRect(), {theme.bigRadius, 0, themeCorners()}, theme.secondBackground);
+    if (theme.palette) {
+        paintFrostedSurface(
+            painter, localRect(), theme.bigRadius,
+            FrostedRole::Structural, 1.0, false, theme);
+    } else {
+        painter.drawRoundedRect(
+            localRect(), {theme.bigRadius, 0, themeCorners()},
+            theme.secondBackground);
+    }
 }
 
 
