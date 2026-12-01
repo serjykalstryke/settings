@@ -204,11 +204,11 @@ public:
         m_dark = tiles->addChild<nord::ui::ImageSelector>(dataPath("images/dark_mode.svg"), tr("Dark"), preview);
         m_dark->onClicked = [this] { chooseDarkMode(true); };
         m_auto = tiles->addChild<nord::ui::ImageSelector>(dataPath("images/auto_mode.svg"), tr("Auto"), preview);
-        // Automatic scheduling is not implemented in the
-        // native appearance configuration yet.
-        m_auto->setEnabled(false);
-        m_auto->setToolTip(
-            tr("Automatic appearance is not yet available"));
+        m_auto->onClicked = [this] {
+            applyAppearanceChange(
+                saveNordAppearanceMode(
+                    NordAppearanceMode::Auto));
+        };
 
         Section* themes =
             content()->addChild<Section>(tr("System theme"));
@@ -319,9 +319,16 @@ private:
     {
         const Theme& theme = Theme::baseTheme();
 
-        m_light->setChecked(!theme.darkMode);
-        m_dark->setChecked(theme.darkMode);
-        m_auto->setChecked(false);
+        const auto mode = loadNordAppearanceMode();
+
+        m_light->setChecked(
+            mode == NordAppearanceMode::Light);
+
+        m_dark->setChecked(
+            mode == NordAppearanceMode::Dark);
+
+        m_auto->setChecked(
+            mode == NordAppearanceMode::Auto);
 
         const auto selected = builtinThemeId(theme);
 
